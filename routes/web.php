@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomePageController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,3 +16,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [HomePageController::class, 'index'])->name('homePage.index');
+Route::get('/getSekolah', [HomePageController::class, 'getSekolah'])->name('homePage.getSekolah');
+Route::post('/login', [HomePageController::class, 'login'])->name('homePage.login');
+
+Route::resource('dashboard', DashboardController::class);

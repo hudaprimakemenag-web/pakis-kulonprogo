@@ -86,7 +86,7 @@
 
                             <!--begin::Toolbar-->
                             <div class="flex-equal text-end ms-1">
-                                <a href="/metronic8/demo2/authentication/layouts/corporate/sign-in.html"
+                                <a href="#" data-bs-toggle="modal" data-bs-target="#kt_modal_login"
                                     class="btn btn-success">Login</a>
                             </div>
                             <!--end::Toolbar-->
@@ -104,7 +104,10 @@
                     <div class="text-center mb-5 mb-lg-10 py-10 py-lg-20">
                         <!--begin::Title-->
                         <h2 class="text-white lh-base fw-bold fs-2x fs-lg-3x mb-15">
-                            Pendataan Nilai PAI Lebih Cepat & Akurat
+                            Pendataan Nilai PAI <span
+                                style="background: linear-gradient(to right, #12CE5D 0%, #FFD80C 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">
+                                <span id="kt_landing_hero_text">Lebih Cepat & Akurat</span>
+                            </span>
                         </h2>
                         <h7 class="text-white lh-base fw-bold fs-2x fs-lg-2x">
                             Kelola nilai rapor Pendidikan Agama Islam dengan sistem digital <br>yang mudah digunakan,
@@ -114,21 +117,16 @@
 
                         <div class="mt-6">
                             <!--begin::Action-->
-                            <a href="/metronic8/demo2/index.html"
-                                class="btn btn-md btn-info hover-scale fw-normal cursor-pointer">Tambah Sekarang <i
-                                    class="far fa-chevrons-right ms-1"></i></a>
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#kt_modal_create_app"
+                                class="btn btn-primary btn-shadow border border-white border-4 px-13 rounded-pill fw-boldest my-5 my-lg-10">
+                                <span class="fs-1 fw-boldest text-white p-6">Tambah Sekarang</span>
+                            </a>
                             <!--end::Action-->
                         </div>
                     </div>
                     <!--end::Heading-->
                 </div>
                 <!--end::Landing hero-->
-
-
-
-
-
-
             </div>
             <!--end::Wrapper-->
 
@@ -244,103 +242,30 @@
                             <!--end::Description-->
                         </div>
                         <!--end::Story-->
-
-
-
                     </div>
                     <!--end::Col-->
 
                 </div>
                 <!--end::Row-->
-
-
-                <!--begin::Product slider-->
-                <div class="tns tns-default">
-                    <!--begin::Slider-->
-                    <div data-tns="true" data-tns-loop="true" data-tns-swipe-angle="false" data-tns-speed="2000"
-                        data-tns-autoplay="true" data-tns-autoplay-timeout="18000" data-tns-controls="true"
-                        data-tns-nav="false" data-tns-items="1" data-tns-center="false" data-tns-dots="false"
-                        data-tns-prev-button="#kt_team_slider_prev1" data-tns-next-button="#kt_team_slider_next1">
-
-                        <!--begin::Item-->
-                        <div class="text-center px-5 pt-5 pt-lg-10 px-lg-10">
-                            <img src="/metronic8/demo2/assets/media/preview/demos/demo1/light-ltr.png"
-                                class="card-rounded shadow mh-lg-650px mw-100" alt="" />
-                        </div>
-                        <!--end::Item-->
-                        <!--begin::Item-->
-                        <div class="text-center px-5 pt-5 pt-lg-10 px-lg-10">
-                            <img src="/metronic8/demo2/assets/media/preview/demos/demo2/light-ltr.png"
-                                class="card-rounded shadow mh-lg-650px mw-100" alt="" />
-                        </div>
-                        <!--end::Item-->
-                        <!--begin::Item-->
-                        <div class="text-center px-5 pt-5 pt-lg-10 px-lg-10">
-                            <img src="/metronic8/demo2/assets/media/preview/demos/demo4/light-ltr.png"
-                                class="card-rounded shadow mh-lg-650px mw-100" alt="" />
-                        </div>
-                        <!--end::Item-->
-                        <!--begin::Item-->
-                        <div class="text-center px-5 pt-5 pt-lg-10 px-lg-10">
-                            <img src="/metronic8/demo2/assets/media/preview/demos/demo5/light-ltr.png"
-                                class="card-rounded shadow mh-lg-650px mw-100" alt="" />
-                        </div>
-                        <!--end::Item-->
-
-                    </div>
-                    <!--end::Slider-->
-
-                    <!--begin::Slider button-->
-                    <button class="btn btn-icon btn-active-color-primary" id="kt_team_slider_prev1">
-                        <i class="ki-duotone ki-left fs-2x"></i> </button>
-                    <!--end::Slider button-->
-
-                    <!--begin::Slider button-->
-                    <button class="btn btn-icon btn-active-color-primary" id="kt_team_slider_next1">
-                        <i class="ki-duotone ki-right fs-2x"></i> </button>
-                    <!--end::Slider button-->
-                </div>
-                <!--end::Product slider-->
-
-
-
-
-
-
-
-
             </div>
             <!--end::Container-->
         </div>
         <!--end::How It Works Section-->
 
-
-
-
-
-
-
-
-
         <!--begin::Footer Section-->
         <div class="mb-0">
             <!--begin::Curve top-->
-            <div class="landing-curve landing-dark-color ">
+            <div class="landing-curve landing-dark ">
                 <svg viewBox="15 -1 1470 48" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                         d="M1 48C4.93573 47.6644 8.85984 47.3311 12.7725 47H1489.16C1493.1 47.3311 1497.04 47.6644 1501 48V47H1489.16C914.668 -1.34764 587.282 -1.61174 12.7725 47H1V48Z"
-                        fill="currentColor"></path>
+                        fill="#31B057"></path>
                 </svg>
             </div>
             <!--end::Curve top-->
 
             <!--begin::Wrapper-->
-            <div class="landing-dark-bg pt-20">
-
-                <!--begin::Separator-->
-                <div class="landing-dark-separator"></div>
-                <!--end::Separator-->
-
+            <div class="landing-dark-color-green pt-20">
                 <!--begin::Container-->
                 <div class="container">
                     <!--begin::Wrapper-->
@@ -349,14 +274,15 @@
                         <div class="d-flex align-items-center order-2 order-md-1">
                             <!--begin::Logo-->
                             <a href="/metronic8/demo2/landing.html">
-                                <img alt="Logo" src="/metronic8/demo2/assets/media/logos/landing.svg"
+                                <img alt="Logo" src="{{ asset('/assets/images/kemenag.ico') }}"
                                     class="h-15px h-md-20px" />
                             </a>
                             <!--end::Logo image-->
 
                             <!--begin::Logo image-->
-                            <span class="mx-5 fs-6 fw-semibold text-gray-600 pt-1" href="https://keenthemes.com">
-                                &copy; 2025 Keenthemes Inc.
+                            <span class="mx-5 fs-6 fw-semibold text-white pt-1"
+                                href="https://kulonprogo.kemenag.go.id/">
+                                &copy; 2025 Kemenag Kulon Progo
                             </span>
                             <!--end::Logo image-->
                         </div>
@@ -366,16 +292,17 @@
                         <ul
                             class="menu menu-gray-600 menu-hover-primary fw-semibold fs-6 fs-md-5 order-1 mb-5 mb-md-0">
                             <li class="menu-item">
-                                <a href="https://keenthemes.com" target="_blank" class="menu-link px-2">About</a>
+                                <a href="https://kulonprogo.kemenag.go.id/" target="_blank"
+                                    class="menu-link px-2 text-white">About</a>
                             </li>
 
                             <li class="menu-item mx-5">
-                                <a href="https://devs.keenthemes.com" target="_blank"
-                                    class="menu-link px-2">Support</a>
+                                <a href="https://kulonprogo.kemenag.go.id/" target="_blank"
+                                    class="menu-link px-2 text-white">Support</a>
                             </li>
 
                             <li class="menu-item">
-                                <a href="" target="_blank" class="menu-link px-2">Purchase</a>
+                                <a href="" target="_blank" class="menu-link px-2 text-white">Purchase</a>
                             </li>
                         </ul>
                         <!--end::Menu-->
@@ -390,7 +317,7 @@
 
         <!--begin::Scrolltop-->
         <div id="kt_scrolltop" class="scrolltop" data-kt-scrolltop="true">
-            <i class="ki-duotone ki-arrow-up"><span class="path1"></span><span class="path2"></span></i>
+            <i class="fa-solid fa-up"></i>
         </div>
         <!--end::Scrolltop-->
     </div>
@@ -402,6 +329,147 @@
         <i class="ki-duotone ki-arrow-up"><span class="path1"></span><span class="path2"></span></i>
     </div>
     <!--end::Scrolltop-->
+
+    <div class="modal fade" id="kt_modal_create_app" tabindex="-1" aria-hidden="true">
+        <!--begin::Modal dialog-->
+        <div class="modal-dialog modal-dialog-centered mw-900px">
+            <!--begin::Modal content-->
+            <div class="modal-content">
+                <!--begin::Modal header-->
+                <div class="modal-header">
+                    <!--begin::Modal title-->
+                    <h2>Tambah Nilai Rapor PAI</h2>
+                    <!--end::Modal title-->
+
+                    <!--begin::Close-->
+                    <div class="btn btn-sm btn-icon btn-active-color-primary" data-bs-dismiss="modal">
+                        <i class="fa-solid fa-xmark fs-1"></i>
+                    </div>
+                    <!--end::Close-->
+                </div>
+                <!--end::Modal header-->
+
+                <!--begin::Modal body-->
+                <div class="modal-body py-lg-10 px-lg-10">
+                    <form class="form fv-plugins-bootstrap5 fv-plugins-framework">
+                        <div class="w-100">
+                            <div class="fv-row mb-10 fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
+                                <div class="mb-2">
+                                    <label class="d-flex align-items-center fs-5 fw-semibold mb-2">
+                                        <span class="required text-gray-800">Nama Guru PAI</span>
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" name="name"
+                                        placeholder="" value="">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="d-flex align-items-center fs-5 fw-semibold mb-2">
+                                        <span class="required text-gray-800">Sekolah</span>
+                                    </label>
+                                    <select class="form-select" data-control="select2"
+                                        data-placeholder="Select an option">
+                                        <option></option>
+                                        <option value="1">Option 1</option>
+                                        <option value="2">Option 2</option>
+                                    </select>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="d-flex align-items-center fs-5 fw-semibold mb-2">
+                                        <span class="required text-gray-800">Nilai Rata-Rata PAI</span>
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" name="name"
+                                        placeholder="" value="">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="d-flex align-items-center fs-5 fw-semibold mb-2">
+                                        <span class="required text-gray-800">Jumlah siswa yang memperoleh nilai lebih
+                                            dari 80</span>
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" name="name"
+                                        placeholder="" value="">
+                                </div>
+                                <div class="d-flex justify-content-end">
+                                    <button type="button" class="btn btn-lg btn-primary"
+                                        data-kt-element="type-next">
+                                        <span class="indicator-label">
+                                            Simpan
+                                        </span>
+                                        <span class="indicator-progress">
+                                            Please wait... <span
+                                                class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                                        </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="kt_modal_login" tabindex="-1" aria-hidden="true">
+        <!--begin::Modal dialog-->
+        <div class="modal-dialog modal-dialog-centered">
+            <!--begin::Modal content-->
+            <div class="modal-content">
+                <!--begin::Modal header-->
+                <div class="modal-header">
+                    <!--begin::Modal title-->
+                    <h2>Login</h2>
+                    <!--end::Modal title-->
+
+                    <!--begin::Close-->
+                    <div class="btn btn-sm btn-icon btn-active-color-primary" data-bs-dismiss="modal">
+                        <i class="fa-solid fa-xmark fs-1"></i>
+                    </div>
+                    <!--end::Close-->
+                </div>
+                <!--end::Modal header-->
+
+                <!--begin::Modal body-->
+                <div class="modal-body py-lg-10 px-lg-10">
+                    <form class="form fv-plugins-bootstrap fv-plugins-framework mt-5" method="POST" action=""
+                        enctype="multipart/form-data" id="postForm">
+                        @csrf
+                        <div class="fv-row mb-8 fv-plugins-icon-container">
+                            <!--begin::Email-->
+                            <input type="text" placeholder="NIP" name="nip" autocomplete="off"
+                                class="form-control bg-transparent">
+                            <!--end::Email-->
+                            <div
+                                class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback">
+                            </div>
+                        </div>
+                        <div class="fv-row mb-8 fv-plugins-icon-container">
+                            <!--begin::Password-->
+                            <input type="password" placeholder="Password" name="password" autocomplete="off"
+                                class="form-control bg-transparent">
+                            <!--end::Password-->
+                            <div
+                                class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback">
+                            </div>
+                        </div>
+
+                        <div class="d-grid mb-10">
+                            <button type="submit" id="kt_sign_in_submit" class="btn btn-primary">
+
+                                <!--begin::Indicator label-->
+                                <span class="indicator-label">
+                                    Login</span>
+                                <!--end::Indicator label-->
+
+                                <!--begin::Indicator progress-->
+                                <span class="indicator-progress">
+                                    Please wait... <span
+                                        class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                                </span>
+                                <!--end::Indicator progress--> </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
 
     <!--begin::Javascript-->
@@ -423,6 +491,50 @@
     <script src="{{ asset('assets/js/custom/landing.js') }}"></script>
     <script src="{{ asset('assets/js/custom/pages/pricing/general.js') }}"></script>
     <!--end::Custom Javascript-->
+    <script>
+        $(document).ready(function() {
+            console.log("Document is ready!");
+            var url_show = "{{ route('homePage.getSekolah') }}";
+
+            $.ajax({
+                url: url_show,
+                type: "GET",
+                success: function(result) {
+                    console.log(result);
+                    console.log("sini")
+                }
+            });
+        })
+
+        $('#postForm').on('submit', function(e) {
+            e.preventDefault();
+            $.ajax({
+                url: "{{ route('homePage.login') }}",
+                type: "post",
+                data: $("#postForm").serialize(),
+                // beforeSend: function() {
+                //     KTApp.showPageLoading();
+                // },
+                dataType: "json",
+                success: function(res) {
+                    if (res.status) {
+                        toastr.success(res.message);
+                        window.location.href = res.redirect;
+                    } else {
+                        let message = "";
+                        $.each(res.message, function(i, val) {
+                            message += val[0] + ", ";
+                        })
+                        toastr.warning(message);
+                    }
+                },
+                // complete: function(data) {
+                //     KTApp.hidePageLoading();
+                //     loadingEl.remove();
+                // }
+            });
+        })
+    </script>
     <!--end::Javascript-->
 </body>
 

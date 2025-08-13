@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <base href="" />
+    <title>Raport Pendidikan Agama Islam</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="shortcut icon" href="{{ asset('/assets/images/kemenag.ico') }}" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
+    <link href="{{ asset('/assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('/assets/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('/assets/css/custom.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/plugins/custom/fontawesome/css/all.min.css') }}" rel="stylesheet" type="text/css" />
+
+    {{ $styles }}
+</head>
+
+<body id="kt_body" class="header-fixed header-tablet-and-mobile-fixed toolbar-enabled"
+    style="background-image: url('{{ asset('assets/media/patterns/header-bg.jpg') }}');background-position: center; background-size: cover;">
+    <!--begin::Theme mode setup on page load-->
+    <script>
+        var defaultThemeMode = "light";
+        var themeMode;
+
+        if (document.documentElement) {
+            if (document.documentElement.hasAttribute("data-bs-theme-mode")) {
+                themeMode = document.documentElement.getAttribute("data-bs-theme-mode");
+            } else {
+                if (localStorage.getItem("data-bs-theme") !== null) {
+                    themeMode = localStorage.getItem("data-bs-theme");
+                } else {
+                    themeMode = defaultThemeMode;
+                }
+            }
+
+            if (themeMode === "system") {
+                themeMode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+
+            document.documentElement.setAttribute("data-bs-theme", themeMode);
+        }
+    </script>
+    <!--end::Theme mode setup on page load-->
+
+    <!--begin::Main-->
+    <!--begin::Root-->
+    <div class="d-flex flex-column flex-root">
+        <!--begin::Page-->
+        <div class="page d-flex flex-row flex-column-fluid">
+            <!--begin::Wrapper-->
+            <div class="wrapper d-flex flex-column flex-row-fluid" id="kt_wrapper">
+                <!--begin::Header-->
+                <x-header></x-header>
+                <!--end::Header-->
+
+
+
+
+                <!--begin::Toolbar-->
+                <x-toolbar></x-toolbar>
+                <!--end::Toolbar-->
+
+                <!--begin::Container-->
+                <div id="kt_content_container" class="d-flex flex-column-fluid align-items-start  container-xxl ">
+
+                    <!--begin::Post-->
+                    <div class="content flex-row-fluid" id="kt_content">
+                        {{ $slot }}
+                        <!--begin::Card-->
+
+                        <!--end::Card-->
+
+                        <!--end::Upload template-->
+
+                    </div>
+                    <!--end::Post-->
+                </div>
+                <!--end::Container-->
+
+                <!--begin::Footer-->
+                <div class="footer py-4 d-flex flex-lg-column " id="kt_footer">
+                    <!--begin::Container-->
+                    <div
+                        class=" container-xxl  d-flex flex-column flex-md-row align-items-center justify-content-between">
+                        <!--begin::Copyright-->
+                        <div class="text-gray-900 order-2 order-md-1">
+                            <span class="text-muted fw-semibold me-1">2025&copy;</span>
+                            <a href="https://kulonprogo.kemenag.go.id/" target="_blank"
+                                class="text-gray-800 text-hover-primary"> Kemenag Kulon Progo</a>
+                        </div>
+                        <!--end::Copyright-->
+
+                        <!--begin::Menu-->
+                        <ul class="menu menu-gray-600 menu-hover-primary fw-semibold order-1">
+                            <li class="menu-item"><a href="https://kulonprogo.kemenag.go.id/" target="_blank"
+                                    class="menu-link px-2">About</a></li>
+
+                            <li class="menu-item"><a href="https://kulonprogo.kemenag.go.id/" target="_blank"
+                                    class="menu-link px-2">Support</a></li>
+
+                            <li class="menu-item"><a href="https://kulonprogo.kemenag.go.id/" target="_blank"
+                                    class="menu-link px-2">Purchase</a></li>
+                        </ul>
+                        <!--end::Menu-->
+                    </div>
+                    <!--end::Container-->
+                </div>
+                <!--end::Footer-->
+
+            </div>
+            <!--end::Wrapper-->
+        </div>
+        <!--end::Page-->
+    </div>
+    <!--end::Root-->
+
+
+    <!--begin::Engage modals-->
+
+    <!--begin::Scrolltop-->
+    <div id="kt_scrolltop" class="scrolltop" data-kt-scrolltop="true">
+        <i class="ki-duotone ki-arrow-up"><span class="path1"></span><span class="path2"></span></i>
+    </div>
+    <!--end::Scrolltop-->
+
+    <!--begin::Javascript-->
+    <script>
+        var hostUrl = "/metronic8/demo2/assets/";
+    </script>
+
+    <!--begin::Global Javascript Bundle(mandatory for all pages)-->
+    <script src="{{ asset('assets/plugins/global/plugins.bundle.js') }}"></script>
+    <script src="{{ asset('assets/js/scripts.bundle.js') }}"></script>
+    <!--end::Global Javascript Bundle-->
+
+    <!--begin::Vendors Javascript(used for this page only)-->
+    <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
+    <!--end::Vendors Javascript-->
+
+    <!--begin::Custom Javascript(used for this page only)-->
+    <script src="{{ asset('assets/js/custom/apps/file-manager/list.js') }}"></script>
+    <script src="{{ asset('assets/js/widgets.bundle.js') }}"></script>
+    <script src="{{ asset('assets/js/custom/widgets.js') }}"></script>
+    <script src="{{ asset('assets/js/custom/apps/chat/chat.js') }}"></script>
+    <script src="{{ asset('assets/js/custom/utilities/modals/upgrade-plan.js') }}"></script>
+    <script src="{{ asset('assets/js/custom/utilities/modals/create-app.js') }}"></script>
+    <script src="{{ asset('assets/js/custom/utilities/modals/users-search.js') }}"></script>
+    <!--end::Custom Javascript-->
+    <!--end::Javascript-->
+</body>
+
+</html>
