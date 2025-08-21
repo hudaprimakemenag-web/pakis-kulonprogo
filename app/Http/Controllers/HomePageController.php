@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\report;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -20,7 +21,7 @@ class HomePageController extends Controller
     {
         // Logic to fetch and return sekolah data
         // This could involve querying a model or an external API
-        $data = DB::table('temp')->get();
+        $data = DB::table('school')->get();
 
         // For now, we will return a simple JSON response.
         return response()->json([
@@ -46,6 +47,61 @@ class HomePageController extends Controller
         // Authentication failed, redirect back with an error message
         return redirect()->back()->withErrors([
             'email' => 'The provided credentials do not match our records.',
+        ]);
+    }
+
+    public function save(Request $request)
+    {
+        $validated = $request->validate([
+            'teacher_name'      => 'required|string|max:255',
+            'school_id'         => 'required|exists:school,id', // pastikan sesuai tabel sekolah
+            'average_score'     => 'required|numeric|min:0|max:100',
+            'score_above_count' => 'required|integer|min:0',
+            'link'              => 'required|file|mimes:xls,xlsx|max:5120', // 5MB
+        ], [
+            'teacher_name.required'      => 'Nama guru PAI wajib diisi.',
+            'school_id.required'         => 'Sekolah wajib dipilih.',
+            'school_id.exists'           => 'Sekolah tidak ditemukan.',
+            'average_score.required'     => 'Nilai rata-rata wajib diisi.',
+            'average_score.numeric'      => 'Nilai rata-rata harus berupa angka.',
+            'average_score.min'          => 'Nilai rata-rata minimal 0.',
+            'average_score.max'          => 'Nilai rata-rata maksimal 100.',
+            'score_above_count.required' => 'Jumlah siswa wajib diisi.',
+            'score_above_count.integer'  => 'Jumlah siswa harus berupa bilangan bulat.',
+            'score_above_count.min'      => 'Jumlah siswa minimal 0.',
+            'link.required'              => 'File nilai wajib diunggah.',
+            'link.mimes'                 => 'File harus berformat .xls atau .xlsx.',
+            'link.max'                   => 'Ukuran file maksimal 5 MB.',
+        ]);
+        $validated = array_merge(
+            $validated,
+            ['academic_year_id' => 1, 'semester' => 1] // contoh nilai default,
+        );
+
+        $exists = Report::where('school_id', $validated['school_id'])
+            ->where('academic_year_id', $validated['academic_year_id'])
+            ->where('semester', $validated['semester'])
+            ->exists();
+
+        if ($exists) {
+            return response()->json([
+                'status'  => false,
+                'message' => 'Data untuk sekolah dan periode ini sudah ada.'
+            ], 409); // pakai HTTP 409 Conflict
+        }
+
+        // simpan data jika valid
+        // contoh: simpan file dulu
+        if ($request->hasFile('link')) {
+            $filePath = $request->file('link')->store('uploads/nilai', 'public');
+            $validated['link'] = $filePath;
+        }
+
+        report::create($validated);
+
+        return response()->json([
+            'status'  => true,
+            'message' => 'Data berhasil disimpan.'
         ]);
     }
 }

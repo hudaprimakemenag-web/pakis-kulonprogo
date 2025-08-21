@@ -26,8 +26,8 @@
         <!--begin::Header Section-->
         <div class="mb-0" id="home">
             <!--begin::Wrapper-->
-            <div
-                class="bgi-no-repeat bgi-size-contain bgi-position-x-center bgi-position-y-bottom landing-dark-bg-green">
+            <div class="bgi-no-repeat bgi-size-contain bgi-position-x-center bgi-position-y-bottom landing-dark-bg-green"
+                style="background-image: url('{{ asset('assets/images/bg-batik-pattern.webp') }}');">
                 <!--begin::Header-->
                 <div class="landing-header" data-kt-sticky="true" data-kt-sticky-name="landing-header"
                     data-kt-sticky-offset="{default: '200px', lg: '300px'}">
@@ -87,7 +87,8 @@
                             <!--begin::Toolbar-->
                             <div class="flex-equal text-end ms-1">
                                 <a href="#" data-bs-toggle="modal" data-bs-target="#kt_modal_login"
-                                    class="btn btn-success">Login</a>
+                                    class="btn btn-success rounded-pill"><i
+                                        class="fa-solid fa-right-to-bracket"></i>Login</a>
                             </div>
                             <!--end::Toolbar-->
                         </div>
@@ -179,32 +180,38 @@
                     <!--begin::Col-->
                     <div class="col-md-6 px-5">
                         <!--begin::Story-->
-                        <div class="text-center mb-10 mb-md-0">
-                            <!--begin::Illustration-->
-                            <img src="/metronic8/demo2/assets/media/illustrations/sigma-1/2.png" class="mh-125px mb-9"
-                                alt="" />
-                            <!--end::Illustration-->
+                        <div class="card card-xl-stretch mb-5 mb-xl-8 shadow-sm">
+                            <div class="card-body pt-5 border text-hover-scale">
+                                <div class="text-center mb-10 mb-md-0">
+                                    <!--begin::Illustration-->
+                                    <img src="/metronic8/demo2/assets/media/illustrations/sigma-1/2.png"
+                                        class="mh-125px mb-9" alt="" />
+                                    <!--end::Illustration-->
 
-                            <!--begin::Heading-->
-                            <div class="d-flex flex-center mb-5">
-                                <!--begin::Badge-->
-                                <span class="badge badge-circle badge-light-success fw-bold p-5 me-3 fs-3">1</span>
-                                <!--end::Badge-->
+                                    <!--begin::Heading-->
+                                    <div class="d-flex flex-center mb-5">
+                                        <!--begin::Badge-->
+                                        <span
+                                            class="badge badge-circle badge-light-success fw-bold p-5 me-3 fs-3">1</span>
+                                        <!--end::Badge-->
 
-                                <!--begin::Title-->
-                                <div class="fs-5 fs-lg-3 fw-bold text-gray-900">
-                                    Guru PAI </div>
-                                <!--end::Title-->
+                                        <!--begin::Title-->
+                                        <div class="fs-5 fs-lg-3 fw-bold text-gray-900">
+                                            Guru PAI </div>
+                                        <!--end::Title-->
+                                    </div>
+                                    <!--end::Heading-->
+
+                                    <!--begin::Description-->
+                                    <div class="fw-semibold fs-6 fs-lg-4 text-muted">
+
+                                        Hemat waktu, <br>fokus pada pembelajaran
+                                    </div>
+                                    <!--end::Description-->
+                                </div>
                             </div>
-                            <!--end::Heading-->
-
-                            <!--begin::Description-->
-                            <div class="fw-semibold fs-6 fs-lg-4 text-muted">
-
-                                Hemat waktu, <br>fokus pada pembelajaran
-                            </div>
-                            <!--end::Description-->
                         </div>
+
                         <!--end::Story-->
 
 
@@ -215,31 +222,36 @@
                     <!--begin::Col-->
                     <div class="col-md-6 px-5">
                         <!--begin::Story-->
-                        <div class="text-center mb-10 mb-md-0">
-                            <!--begin::Illustration-->
-                            <img src="/metronic8/demo2/assets/media/illustrations/sigma-1/8.png" class="mh-125px mb-9"
-                                alt="" />
-                            <!--end::Illustration-->
+                        <div class="card card-xl-stretch mb-5 mb-xl-8 shadow-sm">
+                            <div class="card-body pt-5 border text-hover-scale">
+                                <div class="text-center mb-10 mb-md-0">
+                                    <!--begin::Illustration-->
+                                    <img src="/metronic8/demo2/assets/media/illustrations/sigma-1/8.png"
+                                        class="mh-125px mb-9" alt="" />
+                                    <!--end::Illustration-->
 
-                            <!--begin::Heading-->
-                            <div class="d-flex flex-center mb-5">
-                                <!--begin::Badge-->
-                                <span class="badge badge-circle badge-light-success fw-bold p-5 me-3 fs-3">2</span>
-                                <!--end::Badge-->
+                                    <!--begin::Heading-->
+                                    <div class="d-flex flex-center mb-5">
+                                        <!--begin::Badge-->
+                                        <span
+                                            class="badge badge-circle badge-light-success fw-bold p-5 me-3 fs-3">2</span>
+                                        <!--end::Badge-->
 
-                                <!--begin::Title-->
-                                <div class="fs-5 fs-lg-3 fw-bold text-gray-900">
-                                    Kemenag </div>
-                                <!--end::Title-->
+                                        <!--begin::Title-->
+                                        <div class="fs-5 fs-lg-3 fw-bold text-gray-900">
+                                            Kemenag </div>
+                                        <!--end::Title-->
+                                    </div>
+                                    <!--end::Heading-->
+
+                                    <!--begin::Description-->
+                                    <div class="fw-semibold fs-6 fs-lg-4 text-muted">
+
+                                        Akses laporan terpusat <br> untuk monitoring kualitas pendidikan
+                                    </div>
+                                    <!--end::Description-->
+                                </div>
                             </div>
-                            <!--end::Heading-->
-
-                            <!--begin::Description-->
-                            <div class="fw-semibold fs-6 fs-lg-4 text-muted">
-
-                                Akses laporan terpusat <br> untuk monitoring kualitas pendidikan
-                            </div>
-                            <!--end::Description-->
                         </div>
                         <!--end::Story-->
                     </div>
@@ -254,22 +266,12 @@
 
         <!--begin::Footer Section-->
         <div class="mb-0">
-            <!--begin::Curve top-->
-            <div class="landing-curve landing-dark ">
-                <svg viewBox="15 -1 1470 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M1 48C4.93573 47.6644 8.85984 47.3311 12.7725 47H1489.16C1493.1 47.3311 1497.04 47.6644 1501 48V47H1489.16C914.668 -1.34764 587.282 -1.61174 12.7725 47H1V48Z"
-                        fill="#31B057"></path>
-                </svg>
-            </div>
-            <!--end::Curve top-->
-
             <!--begin::Wrapper-->
-            <div class="landing-dark-color-green pt-20">
+            <div class="landing-dark-color-green">
                 <!--begin::Container-->
                 <div class="container">
                     <!--begin::Wrapper-->
-                    <div class="d-flex flex-column flex-md-row flex-stack py-7 py-lg-10">
+                    <div class="d-flex flex-column flex-md-row flex-stack py-7 py-lg-5">
                         <!--begin::Copyright-->
                         <div class="d-flex align-items-center order-2 order-md-1">
                             <!--begin::Logo-->
@@ -293,16 +295,7 @@
                             class="menu menu-gray-600 menu-hover-primary fw-semibold fs-6 fs-md-5 order-1 mb-5 mb-md-0">
                             <li class="menu-item">
                                 <a href="https://kulonprogo.kemenag.go.id/" target="_blank"
-                                    class="menu-link px-2 text-white">About</a>
-                            </li>
-
-                            <li class="menu-item mx-5">
-                                <a href="https://kulonprogo.kemenag.go.id/" target="_blank"
-                                    class="menu-link px-2 text-white">Support</a>
-                            </li>
-
-                            <li class="menu-item">
-                                <a href="" target="_blank" class="menu-link px-2 text-white">Purchase</a>
+                                    class="menu-link px-2 text-white">Kemenag Kulon Progo</a>
                             </li>
                         </ul>
                         <!--end::Menu-->
@@ -338,7 +331,7 @@
                 <!--begin::Modal header-->
                 <div class="modal-header">
                     <!--begin::Modal title-->
-                    <h2>Tambah Nilai Rapor PAI</h2>
+                    <h2><i class="fa-regular fa-file-chart-column fs-2x text-success"></i> Tambah Nilai Rapor PAI</h2>
                     <!--end::Modal title-->
 
                     <!--begin::Close-->
@@ -351,60 +344,74 @@
 
                 <!--begin::Modal body-->
                 <div class="modal-body py-lg-10 px-lg-10">
-                    <form class="form fv-plugins-bootstrap5 fv-plugins-framework">
+                    <form class="form fv-plugins-bootstrap5 fv-plugins-framework" method="POST" action=""
+                        enctype="multipart/form-data" id="postForm">
+                        @csrf
                         <div class="w-100">
                             <div class="fv-row mb-10 fv-plugins-icon-container fv-plugins-bootstrap5-row-invalid">
-                                <div class="mb-2">
+                                <div class="mb-7">
                                     <label class="d-flex align-items-center fs-5 fw-semibold mb-2">
                                         <span class="required text-gray-800">Nama Guru PAI</span>
                                     </label>
-                                    <input type="text" class="form-control form-control-lg" name="name"
+                                    <input type="text" class="form-control form-control-lg" name="teacher_name"
                                         placeholder="" value="">
                                 </div>
-                                <div class="mb-2">
+                                <div class="mb-7">
                                     <label class="d-flex align-items-center fs-5 fw-semibold mb-2">
                                         <span class="required text-gray-800">Sekolah</span>
                                     </label>
-                                    <select class="form-select" data-control="select2"
-                                        data-placeholder="Select an option">
-                                        <option></option>
-                                        <option value="1">Option 1</option>
-                                        <option value="2">Option 2</option>
+                                    <select class="form-select school" data-control="select2"
+                                        data-placeholder="Select an option" name="school_id">
+                                        <option value="">Pilih Sekolah</option>
                                     </select>
                                 </div>
-                                <div class="mb-2">
+                                <div class="mb-7">
                                     <label class="d-flex align-items-center fs-5 fw-semibold mb-2">
                                         <span class="required text-gray-800">Nilai Rata-Rata PAI</span>
                                     </label>
-                                    <input type="text" class="form-control form-control-lg" name="name"
+                                    <input type="number" class="form-control form-control-lg" name="average_score"
                                         placeholder="" value="">
-                                </div>
-                                <div class="mb-2">
-                                    <label class="d-flex align-items-center fs-5 fw-semibold mb-2">
-                                        <span class="required text-gray-800">Jumlah siswa yang memperoleh nilai lebih
-                                            dari 80</span>
-                                    </label>
-                                    <input type="text" class="form-control form-control-lg" name="name"
-                                        placeholder="" value="">
-                                </div>
-                                <div class="d-flex justify-content-end">
-                                    <button type="button" class="btn btn-lg btn-primary"
-                                        data-kt-element="type-next">
-                                        <span class="indicator-label">
-                                            Simpan
-                                        </span>
-                                        <span class="indicator-progress">
-                                            Please wait... <span
-                                                class="spinner-border spinner-border-sm align-middle ms-2"></span>
-                                        </span>
-                                    </button>
+                                    <div class="fs-8 text-muted">Rata-rata nilai PAI dari selurruh siswa di sekolah
+                                        ini</div>
                                 </div>
                             </div>
+                            <div class="mb-7">
+                                <label class="d-flex align-items-center fs-5 fw-semibold mb-2">
+                                    <span class="required text-gray-800">Jumlah siswa yang memperoleh nilai lebih
+                                        dari 80</span>
+                                </label>
+                                <input type="number" class="form-control form-control-lg" name="score_above_count"
+                                    placeholder="" value="">
+                            </div>
+                            <div class="mb-7">
+                                <label class="d-flex align-items-center fs-5 fw-semibold mb-2">
+                                    <span class="required text-gray-800">Upload Data Nilai</span>
+                                </label>
+                                <input type="file" class="form-control form-control-lg" name="link"
+                                    placeholder="" value="" accept=".xls,.xlsx">
+                                <div class="fs-8 text-muted">Ukuran maksimal adalah 5 MB dan file yang
+                                    diterima
+                                    adalah .xls,
+                                    .xlsx
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-end">
+                                <button type="submit" class="btn btn-lg btn-primary" id="simpan">
+                                    <span class="indicator-label">
+                                        Simpan
+                                    </span>
+                                    <span class="indicator-progressd d-none">
+                                        Please wait... <span
+                                            class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                                    </span>
+                                </button>
+                            </div>
                         </div>
-                    </form>
                 </div>
+                </form>
             </div>
         </div>
+    </div>
     </div>
 
     <div class="modal fade" id="kt_modal_login" tabindex="-1" aria-hidden="true">
@@ -502,16 +509,97 @@
                 success: function(result) {
                     console.log(result);
                     console.log("sini")
+                    let html = "<option>Pilih salah satu</option>";
+                    $.each(result.data, function(i, val) {
+                        html += `<option value="${val.id}">${val.name}</option>`;
+                    })
+                    $("[name=school_id]").html(html)
                 }
             });
         })
 
         $('#postForm').on('submit', function(e) {
             e.preventDefault();
+
+            var formData = new FormData();
+            formData.append('school_id', $('select[name="school_id"]').val());
+            formData.append('teacher_name', $('input[name="teacher_name"').val());
+            formData.append('average_score', $('input[name="average_score"').val());
+            formData.append('score_above_count', $('input[name="score_above_count"').val());
+            formData.append('link', $('input[type=file]')[0].files[0]);
+            formData.append('_token', '{{ csrf_token() }}');
+
+            $.ajax({
+                url: "{{ route('homePage.save') }}",
+                type: "POST",
+                data: formData,
+                contentType: false, // NEEDED, DON'T OMIT THIS (requires jQuery 1.6+)
+                processData: false,
+                beforeSend: function() {
+                    let btn = $("#simpan");
+                    btn.prop("disabled", true);
+                    btn.find(".indicator-label").addClass("d-none");
+                    btn.find(".indicator-progressd").removeClass("d-none").addClass("d-block");
+                },
+                dataType: "json",
+                success: function(res) {
+                    Swal.fire({
+                        text: res.message,
+                        icon: "success",
+                        confirmButtonText: "Ok",
+                        customClass: {
+                            confirmButton: "btn btn-primary"
+                        }
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            location.reload(); // reload halaman
+                        }
+                    });
+                },
+                complete: function(data) {
+                    let btn = $("#simpan");
+                    btn.prop("disabled", false);
+                    btn.find(".indicator-label").removeClass("d-none");
+                    btn.find(".indicator-progressd").removeClass("d-block").addClass("d-none");
+                },
+                error: function(xhr, status, error) {
+                    if (xhr.status === 422) {
+                        let errors = xhr.responseJSON.errors;
+                        let messages = [];
+
+                        $.each(errors, function(key, val) {
+                            messages.push(val[0]); // ambil pesan error pertama dari tiap field
+                        });
+
+                        Swal.fire({
+                            title: "Validasi Gagal",
+                            html: messages.join("<br>"),
+                            icon: "error",
+                            confirmButtonText: "Ok",
+                            customClass: {
+                                confirmButton: "btn btn-danger"
+                            }
+                        });
+                    } else {
+                        Swal.fire({
+                            text: "Terjadi kesalahan server. Silakan coba lagi.",
+                            icon: "error",
+                            confirmButtonText: "Ok",
+                            customClass: {
+                                confirmButton: "btn btn-danger"
+                            }
+                        });
+                    }
+                }
+            });
+        })
+
+        $('#postLogin').on('submit', function(e) {
+            e.preventDefault();
             $.ajax({
                 url: "{{ route('homePage.login') }}",
                 type: "post",
-                data: $("#postForm").serialize(),
+                data: $("#postLogin").serialize(),
                 // beforeSend: function() {
                 //     KTApp.showPageLoading();
                 // },
