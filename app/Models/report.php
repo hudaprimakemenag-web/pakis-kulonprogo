@@ -19,5 +19,15 @@ class report extends Model
         'semester',
     ];
 
+    public function school()
+    {
+        return $this->belongsTo(School::class, 'school_id');
+    }
+
+    public function academic_year()
+    {
+        return $this->belongsTo(academic_year::class, 'academic_year_id');
+    }
+
     public $timestamps = true;
 }

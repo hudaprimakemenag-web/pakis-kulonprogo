@@ -8,14 +8,23 @@ use Illuminate\View\Component;
 
 class Header extends Component
 {
-    /**
-     * Create a new component instance.
-     */
-    public function __construct()
-    {
-        //
-    }
+    public $title;
+    public $subtitle = null;
 
+    public $styles = null;
+    public $scripts = null;
+    public $modul;
+    public $submodul;
+    public $subsubmodul;
+
+    public function __construct($title = null, $subtitle = null, $modul = null, $submodul = null, $subsubmodul = null)
+    {
+        $this->title = $title ?  $title : env('APP_NAME');
+        $this->subtitle = $subtitle ? $subtitle : "Dashboard";
+        $this->modul = $modul ? $modul : false;
+        $this->submodul = $submodul ? $submodul : false;
+        $this->subsubmodul = $subsubmodul ? $subsubmodul : false;
+    }
     /**
      * Get the view / contents that represent the component.
      */

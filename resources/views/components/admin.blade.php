@@ -59,7 +59,47 @@
 
 
                 <!--begin::Toolbar-->
-                <x-toolbar></x-toolbar>
+                <div class="toolbar py-5 pb-lg-15" id="kt_toolbar">
+                    <!--begin::Container-->
+                    <div id="kt_toolbar_container" class=" container-xxl  d-flex flex-stack flex-wrap">
+
+
+                        <!--begin::Page title-->
+                        <div class="page-title d-flex flex-column me-3">
+                            <!--begin::Title-->
+                            <h1 class="d-flex text-white fw-bold my-1 fs-3">
+                                {{ $modul }}
+                            </h1>
+                            <!--end::Title-->
+
+
+                            <!--begin::Breadcrumb-->
+                            <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-1">
+                                <!--begin::Item-->
+                                <li class="breadcrumb-item text-white opacity-75">
+                                    <a href="/metronic8/demo2/index.html" class="text-white text-hover-primary">
+                                        Home </a>
+                                </li>
+                                <!--end::Item-->
+                                <!--begin::Item-->
+                                <li class="breadcrumb-item">
+                                    <span class="bullet bg-white opacity-75 w-5px h-2px"></span>
+                                </li>
+                                <!--end::Item-->
+
+                                <!--begin::Item-->
+                                <li class="breadcrumb-item text-white opacity-75">
+                                    {{ $modul }} </li>
+                                <!--end::Item-->
+                                <!--begin::Item-->
+                            </ul>
+                            <!--end::Breadcrumb-->
+                        </div>
+                        <!--end::Page title-->
+                    </div>
+                    <!--end::Container-->
+                </div>
+
                 <!--end::Toolbar-->
 
                 <!--begin::Container-->
@@ -88,7 +128,7 @@
                         <div class="text-gray-900 order-2 order-md-1">
                             <span class="text-muted fw-semibold me-1">2025&copy;</span>
                             <a href="https://kulonprogo.kemenag.go.id/" target="_blank"
-                                class="text-gray-800 text-hover-primary"> Kemenag Kulon Progo</a>
+                                class="text-white text-hover-primary"> Kemenag Kulon Progo</a>
                         </div>
                         <!--end::Copyright-->
 
@@ -136,19 +176,12 @@
     <!--end::Global Javascript Bundle-->
 
     <!--begin::Vendors Javascript(used for this page only)-->
-    <script src="{{ asset('assets/plugins/custom/datatables/datatables.bundle.js') }}"></script>
+
     <!--end::Vendors Javascript-->
 
-    <!--begin::Custom Javascript(used for this page only)-->
-    <script src="{{ asset('assets/js/custom/apps/file-manager/list.js') }}"></script>
-    <script src="{{ asset('assets/js/widgets.bundle.js') }}"></script>
-    <script src="{{ asset('assets/js/custom/widgets.js') }}"></script>
-    <script src="{{ asset('assets/js/custom/apps/chat/chat.js') }}"></script>
-    <script src="{{ asset('assets/js/custom/utilities/modals/upgrade-plan.js') }}"></script>
-    <script src="{{ asset('assets/js/custom/utilities/modals/create-app.js') }}"></script>
-    <script src="{{ asset('assets/js/custom/utilities/modals/users-search.js') }}"></script>
     <!--end::Custom Javascript-->
     <!--end::Javascript-->
+    {{ $scripts }}
 </body>
 
 </html>

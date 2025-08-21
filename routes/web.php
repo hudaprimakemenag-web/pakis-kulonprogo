@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomePageController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,3 +22,4 @@ Route::post('/login', [HomePageController::class, 'login'])->name('homePage.logi
 Route::post('/save', [HomePageController::class, 'save'])->name('homePage.save');
 
 Route::resource('dashboard', DashboardController::class);
+Route::resource('report', ReportController::class);

@@ -35,63 +35,18 @@
                     <div class="menu menu-rounded menu-column menu-lg-row menu-active-bg menu-title-gray-700 menu-state-primary menu-arrow-gray-500 fw-semibold my-5 my-lg-0 align-items-stretch px-2 px-lg-0"
                         id="#kt_header_menu" data-kt-menu="true">
                         <!--begin:Menu item-->
-                        <div data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
-                            data-kt-menu-placement="bottom-start"
+                        <a href="{{ route('dashboard.index') }}"
                             class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2">
                             <!--begin:Menu link--><span class="menu-link py-3"><span
-                                    class="menu-title">Dashboards</span><span
-                                    class="menu-arrow d-lg-none"></span></span>
-                        </div><!--end:Menu item--><!--begin:Menu item-->
-                        <div class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2">
+                                    class="menu-title">Dashboard</span><span class="menu-arrow d-lg-none"></span></span>
+
+                        </a>
+                        <a href="{{ route('report.index') }}"
+                            class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2">
                             <!--begin:Menu link--><span class="menu-link py-3"><span class="menu-title">Data
                                     Nilai</span><span class="menu-arrow d-lg-none"></span></span>
-                        </div>
-                        <div data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
-                            data-kt-menu-placement="bottom-start"
-                            class="menu-item menu-lg-down-accordion menu-sub-lg-down-indention me-0 me-lg-2">
-                            <!--begin:Menu link--><span class="menu-link py-3"><span class="menu-title">Help</span><span
-                                    class="menu-arrow d-lg-none"></span></span><!--end:Menu link--><!--begin:Menu sub-->
-                            <div
-                                class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown px-lg-2 py-lg-4 w-lg-200px">
-                                <!--begin:Menu item-->
-                                <div class="menu-item"><!--begin:Menu link--><a class="menu-link py-3"
-                                        href="https://preview.keenthemes.com/html/metronic/docs/base/utilities"
-                                        target="_blank"
-                                        title="Check out over 200 in-house components, plugins and ready for use solutions"
-                                        data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-dismiss="click"
-                                        data-bs-placement="right"><span class="menu-icon"><i
-                                                class="ki-duotone ki-rocket fs-2"><span class="path1"></span><span
-                                                    class="path2"></span></i></span><span
-                                            class="menu-title">Components</span></a><!--end:Menu link-->
-                                </div><!--end:Menu item--><!--begin:Menu item-->
-                                <div class="menu-item"><!--begin:Menu link--><a class="menu-link py-3"
-                                        href="https://preview.keenthemes.com/html/metronic/docs" target="_blank"
-                                        title="Check out the complete documentation" data-bs-toggle="tooltip"
-                                        data-bs-trigger="hover" data-bs-dismiss="click" data-bs-placement="right"><span
-                                            class="menu-icon"><i class="ki-duotone ki-abstract-26 fs-2"><span
-                                                    class="path1"></span><span class="path2"></span></i></span><span
-                                            class="menu-title">Documentation</span></a><!--end:Menu link-->
-                                </div><!--end:Menu item--><!--begin:Menu item-->
-                                <div class="menu-item"><!--begin:Menu link--><a class="menu-link py-3"
-                                        href="/metronic8/demo2/layout-builder.html"
-                                        title="Build your layout and export HTML for server side integration"
-                                        data-bs-toggle="tooltip" data-bs-trigger="hover" data-bs-dismiss="click"
-                                        data-bs-placement="right"><span class="menu-icon"><i
-                                                class="ki-duotone ki-switch fs-2"><span class="path1"></span><span
-                                                    class="path2"></span></i></span><span class="menu-title">Layout
-                                            Builder</span></a><!--end:Menu link--></div>
-                                <!--end:Menu item--><!--begin:Menu item-->
-                                <div class="menu-item"><!--begin:Menu link--><a class="menu-link py-3"
-                                        href="https://preview.keenthemes.com/html/metronic/docs/getting-started/changelog"
-                                        target="_blank"><span class="menu-icon"><i
-                                                class="ki-duotone ki-code fs-2"><span class="path1"></span><span
-                                                    class="path2"></span><span class="path3"></span><span
-                                                    class="path4"></span></i></span><span
-                                            class="menu-title">Changelog
-                                            v8.3.1</span></a><!--end:Menu link--></div>
-                                <!--end:Menu item-->
-                            </div><!--end:Menu sub-->
-                        </div><!--end:Menu item-->
+
+                        </a>
                     </div>
                     <!--end::Menu-->
                 </div>
@@ -1163,7 +1118,7 @@
                     <div class="btn btn-icon btn-active-light-primary btn-custom w-30px h-30px w-md-40px h-md-40px"
                         data-kt-menu-trigger="click" data-kt-menu-attach="parent"
                         data-kt-menu-placement="bottom-end">
-                        <img class="h-30px w-30px rounded" src="/metronic8/demo2/assets/media/avatars/300-2.jpg"
+                        <img class="h-30px w-30px rounded" src="{{ asset('assets/media/avatars/blank.png') }}"
                             alt="" />
                     </div>
 
@@ -1175,7 +1130,7 @@
                             <div class="menu-content d-flex align-items-center px-3">
                                 <!--begin::Avatar-->
                                 <div class="symbol symbol-50px me-5">
-                                    <img alt="Logo" src="/metronic8/demo2/assets/media/avatars/300-2.jpg" />
+                                    <img alt="Logo" src="{{ asset('assets/media/avatars/blank.png') }}" />
                                 </div>
                                 <!--end::Avatar-->
 
@@ -1198,201 +1153,12 @@
                         <div class="separator my-2"></div>
                         <!--end::Menu separator-->
 
-                        <!--begin::Menu item-->
-                        <div class="menu-item px-5">
-                            <a href="/metronic8/demo2/account/overview.html" class="menu-link px-5">
-                                My Profile
-                            </a>
-                        </div>
-                        <!--end::Menu item-->
 
-                        <!--begin::Menu item-->
-                        <div class="menu-item px-5">
-                            <a href="/metronic8/demo2/apps/projects/list.html" class="menu-link px-5">
-                                <span class="menu-text">My Projects</span>
-                                <span class="menu-badge">
-                                    <span class="badge badge-light-danger badge-circle fw-bold fs-7">3</span>
-                                </span>
-                            </a>
-                        </div>
-                        <!--end::Menu item-->
 
-                        <!--begin::Menu item-->
-                        <div class="menu-item px-5" data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
-                            data-kt-menu-placement="left-start" data-kt-menu-offset="-15px, 0">
-                            <a href="#" class="menu-link px-5">
-                                <span class="menu-title">My Subscription</span>
-                                <span class="menu-arrow"></span>
-                            </a>
-
-                            <!--begin::Menu sub-->
-                            <div class="menu-sub menu-sub-dropdown w-175px py-4">
-                                <!--begin::Menu item-->
-                                <div class="menu-item px-3">
-                                    <a href="/metronic8/demo2/account/referrals.html" class="menu-link px-5">
-                                        Referrals
-                                    </a>
-                                </div>
-                                <!--end::Menu item-->
-
-                                <!--begin::Menu item-->
-                                <div class="menu-item px-3">
-                                    <a href="/metronic8/demo2/account/billing.html" class="menu-link px-5">
-                                        Billing
-                                    </a>
-                                </div>
-                                <!--end::Menu item-->
-
-                                <!--begin::Menu item-->
-                                <div class="menu-item px-3">
-                                    <a href="/metronic8/demo2/account/statements.html" class="menu-link px-5">
-                                        Payments
-                                    </a>
-                                </div>
-                                <!--end::Menu item-->
-
-                                <!--begin::Menu item-->
-                                <div class="menu-item px-3">
-                                    <a href="/metronic8/demo2/account/statements.html"
-                                        class="menu-link d-flex flex-stack px-5">
-                                        Statements
-
-                                        <span class="ms-2 lh-0" data-bs-toggle="tooltip"
-                                            title="View your statements">
-                                            <i class="ki-duotone ki-information-5 fs-5"><span
-                                                    class="path1"></span><span class="path2"></span><span
-                                                    class="path3"></span></i> </span>
-                                    </a>
-                                </div>
-                                <!--end::Menu item-->
-
-                                <!--begin::Menu separator-->
-                                <div class="separator my-2"></div>
-                                <!--end::Menu separator-->
-
-                                <!--begin::Menu item-->
-                                <div class="menu-item px-3">
-                                    <div class="menu-content px-3">
-                                        <label class="form-check form-switch form-check-custom form-check-solid">
-                                            <input class="form-check-input w-30px h-20px" type="checkbox"
-                                                value="1" checked="checked" name="notifications" />
-                                            <span class="form-check-label text-muted fs-7">
-                                                Notifications
-                                            </span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <!--end::Menu item-->
-                            </div>
-                            <!--end::Menu sub-->
-                        </div>
-                        <!--end::Menu item-->
-
-                        <!--begin::Menu item-->
-                        <div class="menu-item px-5">
-                            <a href="/metronic8/demo2/account/statements.html" class="menu-link px-5">
-                                My Statements
-                            </a>
-                        </div>
-                        <!--end::Menu item-->
 
                         <!--begin::Menu separator-->
                         <div class="separator my-2"></div>
                         <!--end::Menu separator-->
-
-
-                        <!--begin::Menu item-->
-                        <div class="menu-item px-5" data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
-                            data-kt-menu-placement="left-start" data-kt-menu-offset="-15px, 0">
-                            <a href="#" class="menu-link px-5">
-                                <span class="menu-title position-relative">
-                                    Language
-
-                                    <span
-                                        class="fs-8 rounded bg-light px-3 py-2 position-absolute translate-middle-y top-50 end-0">
-                                        English <img class="w-15px h-15px rounded-1 ms-2"
-                                            src="/metronic8/demo2/assets/media/flags/united-states.svg"
-                                            alt="" />
-                                    </span>
-                                </span>
-                            </a>
-
-                            <!--begin::Menu sub-->
-                            <div class="menu-sub menu-sub-dropdown w-175px py-4">
-                                <!--begin::Menu item-->
-                                <div class="menu-item px-3">
-                                    <a href="/metronic8/demo2/account/settings.html"
-                                        class="menu-link d-flex px-5 active">
-                                        <span class="symbol symbol-20px me-4">
-                                            <img class="rounded-1"
-                                                src="/metronic8/demo2/assets/media/flags/united-states.svg"
-                                                alt="" />
-                                        </span>
-                                        English
-                                    </a>
-                                </div>
-                                <!--end::Menu item-->
-
-                                <!--begin::Menu item-->
-                                <div class="menu-item px-3">
-                                    <a href="/metronic8/demo2/account/settings.html" class="menu-link d-flex px-5">
-                                        <span class="symbol symbol-20px me-4">
-                                            <img class="rounded-1" src="/metronic8/demo2/assets/media/flags/spain.svg"
-                                                alt="" />
-                                        </span>
-                                        Spanish
-                                    </a>
-                                </div>
-                                <!--end::Menu item-->
-
-                                <!--begin::Menu item-->
-                                <div class="menu-item px-3">
-                                    <a href="/metronic8/demo2/account/settings.html" class="menu-link d-flex px-5">
-                                        <span class="symbol symbol-20px me-4">
-                                            <img class="rounded-1"
-                                                src="/metronic8/demo2/assets/media/flags/germany.svg"
-                                                alt="" />
-                                        </span>
-                                        German
-                                    </a>
-                                </div>
-                                <!--end::Menu item-->
-
-                                <!--begin::Menu item-->
-                                <div class="menu-item px-3">
-                                    <a href="/metronic8/demo2/account/settings.html" class="menu-link d-flex px-5">
-                                        <span class="symbol symbol-20px me-4">
-                                            <img class="rounded-1" src="/metronic8/demo2/assets/media/flags/japan.svg"
-                                                alt="" />
-                                        </span>
-                                        Japanese
-                                    </a>
-                                </div>
-                                <!--end::Menu item-->
-
-                                <!--begin::Menu item-->
-                                <div class="menu-item px-3">
-                                    <a href="/metronic8/demo2/account/settings.html" class="menu-link d-flex px-5">
-                                        <span class="symbol symbol-20px me-4">
-                                            <img class="rounded-1"
-                                                src="/metronic8/demo2/assets/media/flags/france.svg" alt="" />
-                                        </span>
-                                        French
-                                    </a>
-                                </div>
-                                <!--end::Menu item-->
-                            </div>
-                            <!--end::Menu sub-->
-                        </div>
-                        <!--end::Menu item-->
-
-                        <!--begin::Menu item-->
-                        <div class="menu-item px-5 my-1">
-                            <a href="/metronic8/demo2/account/settings.html" class="menu-link px-5">
-                                Account Settings
-                            </a>
-                        </div>
-                        <!--end::Menu item-->
 
                         <!--begin::Menu item-->
                         <div class="menu-item px-5">
