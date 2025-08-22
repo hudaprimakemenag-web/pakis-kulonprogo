@@ -507,8 +507,6 @@
                 url: url_show,
                 type: "GET",
                 success: function(result) {
-                    console.log(result);
-                    console.log("sini")
                     let html = "<option>Pilih salah satu</option>";
                     $.each(result.data, function(i, val) {
                         html += `<option value="${val.id}">${val.name}</option>`;

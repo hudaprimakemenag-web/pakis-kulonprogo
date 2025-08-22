@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\academic_year;
+use App\Models\report;
+use App\Models\school;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -33,9 +36,59 @@ class DashboardController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Request $request, string $id)
     {
-        //
+        if ($request->jenis == 1) {
+            $data = academic_year::all();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Data retrieved successfully',
+                'data' => $data
+            ]);
+        }
+
+        if ($request->jenis == 2) {
+            $data = school::all();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Data retrieved successfully',
+                'data' => $data
+            ]);
+        }
+
+        if ($request->jenis == 3) {
+            $totalGuru = report::when($request->semester != 0, function ($q) use ($request) {
+                $q->where('semester', $request->semester);
+            })
+                ->when($request->tahunAjaran != 0, function ($q) use ($request) {
+                    $q->where('academic_year_id', $request->tahunAjaran);
+                })->when($request->sekolah != 0, function ($q) use ($request) {
+                    $q->where('school_id', $request->sekolah);
+                })
+                ->distinct('teacher_name')
+                ->count('teacher_name');
+
+            $rataTertinggi = report::when($request->semester != 0, function ($q) use ($request) {
+                $q->where('semester', $request->semester);
+            })
+                ->when($request->tahunAjaran != 0, function ($q) use ($request) {
+                    $q->where('academic_year_id', $request->tahunAjaran);
+                })->when($request->sekolah != 0, function ($q) use ($request) {
+                    $q->where('school_id', $request->sekolah);
+                })->max('average_score');
+
+            $totalSekolah = school::when($request->sekolah != 0, function ($q) use ($request) {
+                $q->where('id', $request->sekolah);
+            })->count();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Data retrieved successfully',
+                'data' => ['totalGuru' => $totalGuru, 'rataTertinggi' => $rataTertinggi, 'totalSekolah' => $totalSekolah],
+            ]);
+        }
     }
 
     /**

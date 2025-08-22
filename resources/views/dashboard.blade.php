@@ -9,7 +9,6 @@
                         <select class="form-select form-select-lg rounded-4" data-control="select2"
                             data-placeholder="Silahkan pilih salah satu" name="tahunAjaran" id="tahunAjaran">
                             <option value="0">Semua</option>
-                            <option value="0">2024/2025</option>
                         </select>
                     </div>
                 </div>
@@ -30,13 +29,12 @@
                         <select class="form-select form-select-lg rounded-4" data-control="select2"
                             data-placeholder="Silahkan pilih salah satu" name="sekolah" id="sekolah">
                             <option value="0">Semua</option>
-                            <option value="1">SMA N 1 Sentolo</option>
-                            <option value="2">SMP N 1 Wates</option>
                         </select>
                     </div>
                 </div>
                 <div class="col-md-12 d-flex justify-content-center">
-                    <button class="btn btn-primary border border-white border-4 px-13 rounded-pill fw-boldest my-2">
+                    <button class="btn btn-primary border border-white border-4 px-13 rounded-pill fw-boldest my-2"
+                        onclick="assyncall()">
                         Tampilkan
                     </button>
                 </div>
@@ -46,53 +44,40 @@
     </div>
 
     <div class="row ">
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="card border-0 shadow mb-5">
                 <div class="card-body bgi-no-repeat bgi-size-content bgi-position-y-bottom bgi-position-x-end px-3 py-4"
-                    style="background-image: url(&quot;/assets/lapor.png&quot;); box-shadow: rgba(255, 255, 255, 0.25) 0px 0px 100px; border-radius: 1.25rem;">
+                    style="background-image: url({{ asset('assets/images/selesai.png') }}); box-shadow: rgba(255, 255, 255, 0.25) 0px 0px 100px; border-radius: 0.25rem;">
                     <div class="d-flex"><i class="fa-duotone fa-triangle-exclamation fs-2 me-2 text-danger"></i><span
                             class="fw-bold fs-5 word-wrap">Total Guru</span></div>
                     <div class="d-flex flex-column my-3">
-                        <div class="fw-bold fs-1">24</div>
+                        <div class="fw-bold fs-1 totalGuru">0</div>
                         <div class="text-muted">Guru</div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="card border-0 shadow mb-5">
                 <div class="card-body bgi-no-repeat bgi-size-content bgi-position-y-bottom bgi-position-x-end px-3 py-4"
-                    style="background-image: url(&quot;/assets/lapor.png&quot;); box-shadow: rgba(255, 255, 255, 0.25) 0px 0px 100px; border-radius: 1.25rem;">
+                    style="background-image: url({{ asset('assets/images/selesai.png') }}); box-shadow: rgba(255, 255, 255, 0.25) 0px 0px 100px; border-radius: 0.25rem;">
                     <div class="d-flex"><i class="fa-duotone fa-triangle-exclamation fs-2 me-2 text-danger"></i><span
-                            class="fw-bold fs-5 word-wrap">Rata-rata Nilai</span></div>
+                            class="fw-bold fs-5 word-wrap">Rata-rata Tertinggi</span></div>
                     <div class="d-flex flex-column my-3">
-                        <div class="fw-bold fs-1">15</div>
-                        <div class="text-muted">Laporan</div>
+                        <div class="fw-bold fs-1 nilaiTertinggi">0</div>
+                        <div class="text-muted">Nilai</div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="card border-0 shadow mb-5">
                 <div class="card-body bgi-no-repeat bgi-size-content bgi-position-y-bottom bgi-position-x-end px-3 py-4"
-                    style="background-image: url(&quot;/assets/lapor.png&quot;); box-shadow: rgba(255, 255, 255, 0.25) 0px 0px 100px; border-radius: 1.25rem;">
-                    <div class="d-flex"><i class="fa-duotone fa-triangle-exclamation fs-2 me-2 text-danger"></i><span
-                            class="fw-bold fs-5 word-wrap">Nilai Tertinggi</span></div>
-                    <div class="d-flex flex-column my-3">
-                        <div class="fw-bold fs-1">15</div>
-                        <div class="text-muted">Poin</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="card border-0 shadow mb-5">
-                <div class="card-body bgi-no-repeat bgi-size-content bgi-position-y-bottom bgi-position-x-end px-3 py-4"
-                    style="background-image: url(&quot;/assets/lapor.png&quot;); box-shadow: rgba(255, 255, 255, 0.25) 0px 0px 100px; border-radius: 1.25rem;">
+                    style="background-image: url({{ asset('assets/images/selesai.png') }}); box-shadow: rgba(255, 255, 255, 0.25) 0px 0px 100px; border-radius: 0.25rem;">
                     <div class="d-flex"><i class="fa-duotone fa-triangle-exclamation fs-2 me-2 text-danger"></i><span
                             class="fw-bold fs-5 word-wrap">Total Sekolah</span></div>
                     <div class="d-flex flex-column my-3">
-                        <div class="fw-bold fs-1">15</div>
+                        <div class="fw-bold fs-1 totalSekolah">0</div>
                         <div class="text-muted">Sekolah</div>
                     </div>
                 </div>
@@ -131,4 +116,72 @@
             </div>
         </div>
     </div>
+    @slot('scripts')
+        <script>
+            $(function() {
+                var url_show =
+                    "{{ route('dashboard.show', ':id') }}";
+                url_show = url_show.replace(':id',
+                    1);
+
+                $.ajax({
+                    url: url_show,
+                    data: {
+                        jenis: 1,
+                    },
+                    type: "GET",
+                    success: function(result) {
+                        let html = `<option value="0">Pilih Semua</option>`;
+                        $.each(result.data, function(i, val) {
+                            html += `<option value="${val.id}">${val.name}</option>`;
+                        })
+                        $("[name=tahunAjaran]").html(html)
+                    }
+                });
+
+                $.ajax({
+                    url: url_show,
+                    data: {
+                        jenis: 2,
+                    },
+                    type: "GET",
+                    success: function(result) {
+                        let html = `<option value="0">Pilih Semua</option>`;
+                        $.each(result.data, function(i, val) {
+                            html += `<option value="${val.id}">${val.name}</option>`;
+                        })
+                        $("[name=sekolah]").html(html)
+                    }
+                });
+                getTotal();
+            })
+
+            function assyncall() {
+                getTotal();
+            }
+
+            function getTotal() {
+                var url_show =
+                    "{{ route('dashboard.show', ':id') }}";
+                url_show = url_show.replace(':id',
+                    1);
+
+                $.ajax({
+                    url: url_show,
+                    data: {
+                        jenis: 3,
+                        tahunAjaran: $("[name=tahunAjaran]").val(),
+                        semester: $("[name=semester]").val(),
+                        sekolah: $("[name=sekolah]").val(),
+                    },
+                    type: "GET",
+                    success: function(result) {
+                        $(".totalGuru").text(result.data.totalGuru);
+                        $(".nilaiTertinggi").text(result.data.rataTertinggi);
+                        $(".totalSekolah").text(result.data.totalSekolah);
+                    }
+                });
+            }
+        </script>
+    @endslot
 </x-admin>

@@ -15,7 +15,7 @@
         <div class="header-logo me-5 me-md-10 flex-grow-1 flex-lg-grow-0">
             <a href="/metronic8/demo2/index.html">
                 <img alt="Logo" src="{{ asset('assets/images/group_1.svg') }}" class="logo-default h-60px" />
-                <img alt="Logo" src="{{ asset('assets/images/group_1.svg') }}" class="logo-sticky h-25px" />
+                <img alt="Logo" src="{{ asset('assets/images/group_2.svg') }}" class="logo-sticky h-60px" />
             </a>
         </div>
         <!--end::Header Logo-->
