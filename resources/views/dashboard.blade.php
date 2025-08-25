@@ -34,8 +34,13 @@
                 </div>
                 <div class="col-md-12 d-flex justify-content-center">
                     <button class="btn btn-primary border border-white border-4 px-13 rounded-pill fw-boldest my-2"
-                        onclick="assyncall()">
-                        Tampilkan
+                        onclick="assyncall()" id="tampilkan">
+                        <span class="indicator-label">
+                            Tampilkan
+                        </span>
+                        <span class="indicator-progressd d-none">
+                            Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                        </span>
                     </button>
                 </div>
             </div>
@@ -85,7 +90,7 @@
         </div>
     </div>
     <div class="row ">
-        <div class="col-md-6 my-2">
+        <div class="col-md-12 my-2">
             <div class="card card-flush">
                 <div class="card-header border-0 pt-5">
                     <h3 class="card-title align-items-start flex-column">
@@ -95,12 +100,14 @@
                 </div>
                 <!--begin::Card body-->
                 <div class="card-body">
-
+                    <div id="wrapper_chart2" class="w-100">
+                        <div id="barchart_statistik" class=""></div>
+                    </div>
                 </div>
                 <!--end::Card body-->
             </div>
         </div>
-        <div class="col-md-6 my-2">
+        <div class="col-md-12 my-2">
             <div class="card card-flush">
                 <div class="card-header border-0 pt-5">
                     <h3 class="card-title align-items-start flex-column">
@@ -109,8 +116,10 @@
                     </h3>
                 </div>
                 <!--begin::Card body-->
-                <div class="card-body">
-
+                <div class="card-body scroll-y">
+                    <div id="wrapper_chart3" class="w-100">
+                        <div id="barchart_statistik3" class=""></div>
+                    </div>
                 </div>
                 <!--end::Card body-->
             </div>
@@ -151,13 +160,17 @@
                             html += `<option value="${val.id}">${val.name}</option>`;
                         })
                         $("[name=sekolah]").html(html)
-                    }
+                    },
                 });
                 getTotal();
+                grafik_1();
+                grafik_2();
             })
 
             function assyncall() {
                 getTotal();
+                grafik_1();
+                grafik_2();
             }
 
             function getTotal() {
@@ -175,13 +188,301 @@
                         sekolah: $("[name=sekolah]").val(),
                     },
                     type: "GET",
+                    beforeSend: function() {
+                        let btn = $("#tampilkan");
+                        btn.find(".indicator-label").addClass("d-none");
+                        btn.find(".indicator-progressd").removeClass("d-none").addClass("d-block");
+                    },
                     success: function(result) {
                         $(".totalGuru").text(result.data.totalGuru);
                         $(".nilaiTertinggi").text(result.data.rataTertinggi);
                         $(".totalSekolah").text(result.data.totalSekolah);
-                    }
+                    },
+                    complete: function(data) {
+                        let btn = $("#tampilkan");
+                        btn.find(".indicator-label").removeClass("d-none");
+                        btn.find(".indicator-progressd").removeClass("d-block").addClass("d-none");
+                    },
                 });
             }
+
+            const grafik_1 = (data) => (new Promise((resolve, reject) => {
+                var url_show =
+                    "{{ route('dashboard.show', ':id') }}";
+                url_show = url_show.replace(':id', 1);
+
+                $.ajax({
+                    url: url_show,
+                    type: "GET",
+                    data: {
+                        jenis: 4,
+                        _token: "{{ csrf_token() }}",
+                        tahunAjaran: $("[name=tahunAjaran]").val(),
+                        semester: $("[name=semester]").val(),
+                        sekolah: $("[name=sekolah]").val(),
+                    },
+                    dataType: "JSON",
+                    success: function(res) {
+                        var tahun = [];
+                        var series = [];
+                        $.each(res.data, function(i, val) {
+                            tahun.push(val.tahun_anggaran);
+                            series.push(val.rata_rata_dari_rata_rata);
+                        })
+
+                        $('#barchart_statistik').remove(); // this is my <canvas> element
+                        $('#wrapper_chart2').append(
+                            '<div id="barchart_statistik" class="w-100" style="height: 500px;"></div>'
+                        );
+
+                        var element = document.getElementById('barchart_statistik');
+
+                        if (!element) {
+                            return;
+                        }
+
+
+                        var height = parseInt(KTUtil.css(element, 'height'));
+                        var labelColor = KTUtil.getCssVariableValue('--kt-gray-500');
+                        var borderColor = KTUtil.getCssVariableValue('--kt-gray-200');
+                        var baseColor = KTUtil.getCssVariableValue('--kt-primary');
+                        var baseLightColor = KTUtil.getCssVariableValue('--kt-primary-light');
+                        var secondaryColor = KTUtil.getCssVariableValue('--kt-info');
+
+                        var options = {
+                            series: [{
+                                name: 'Rata-rata Nilai',
+                                data: series
+                            }],
+                            chart: {
+                                type: 'line',
+                                height: 500,
+                            },
+                            plotOptions: {
+                                bar: {
+                                    horizontal: false,
+                                    dataLabels: {
+                                        total: {
+                                            enabled: true,
+                                            offsetX: 0,
+                                            style: {
+                                                fontSize: '13px',
+                                                fontWeight: 900
+                                            }
+                                        }
+                                    }
+                                },
+                            },
+                            states: {
+                                normal: {
+                                    filter: {
+                                        type: 'none',
+                                        value: 0
+                                    }
+                                },
+                                hover: {
+                                    filter: {
+                                        type: 'none',
+                                        value: 0
+                                    }
+                                },
+                                active: {
+                                    allowMultipleDataPointsSelection: false,
+                                    filter: {
+                                        type: 'none',
+                                        value: 0
+                                    }
+                                }
+                            },
+                            xaxis: {
+                                categories: tahun,
+                                labels: {
+                                    formatter: function(val) {
+                                        return val
+                                    },
+                                    style: {
+                                        colors: 'var(--bs-body-color)'
+                                    }
+                                }
+                            },
+                            yaxis: {
+                                title: {
+                                    text: undefined
+                                },
+                                labels: {
+                                    style: {
+                                        colors: 'var(--bs-body-color)'
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                y: {
+                                    formatter: function(val) {
+                                        return val
+                                    }
+                                }
+                            },
+                            colors: ["#304758"],
+                            fill: {
+                                opacity: 1
+                            },
+                            dataLabels: {
+                                enabled: true,
+                                offsetX: -6,
+                                style: {
+                                    fontSize: '12px',
+                                    colors: ['#fff']
+                                }
+                            },
+                            legend: {
+                                show: false
+                            },
+                        };
+
+                        var chart = new ApexCharts(element, options);
+                        chart.render();
+                    }
+                });
+            }));
+
+            const grafik_2 = (data) => (new Promise((resolve, reject) => {
+                var url_show =
+                    "{{ route('dashboard.show', ':id') }}";
+                url_show = url_show.replace(':id', 1);
+
+                $.ajax({
+                    url: url_show,
+                    type: "GET",
+                    data: {
+                        jenis: 5,
+                        _token: "{{ csrf_token() }}",
+                        tahunAjaran: $("[name=tahunAjaran]").val(),
+                        semester: $("[name=semester]").val(),
+                        sekolah: $("[name=sekolah]").val(),
+                    },
+                    dataType: "JSON",
+                    success: function(res) {
+                        var tahun = [];
+                        var series = [];
+                        $.each(res.data, function(i, val) {
+                            tahun.push(val.nama_sekolah);
+                            series.push(val.rata_rata_dari_rata_rata);
+                        })
+
+                        $('#barchart_statistik3').remove(); // this is my <canvas> element
+                        $('#wrapper_chart3').append(
+                            '<div id="barchart_statistik3" class="w-100" style="height: 500px;"></div>'
+                        );
+
+                        var element = document.getElementById('barchart_statistik3');
+
+                        if (!element) {
+                            return;
+                        }
+
+
+                        var height = parseInt(KTUtil.css(element, 'height'));
+                        var labelColor = KTUtil.getCssVariableValue('--kt-gray-500');
+                        var borderColor = KTUtil.getCssVariableValue('--kt-gray-200');
+                        var baseColor = KTUtil.getCssVariableValue('--kt-primary');
+                        var baseLightColor = KTUtil.getCssVariableValue('--kt-primary-light');
+                        var secondaryColor = KTUtil.getCssVariableValue('--kt-info');
+
+                        var options = {
+                            series: [{
+                                name: 'Rata-rata Nilai',
+                                data: series
+                            }],
+                            chart: {
+                                type: 'bar',
+                                height: 500,
+                            },
+                            plotOptions: {
+                                bar: {
+                                    horizontal: false,
+                                    dataLabels: {
+                                        total: {
+                                            enabled: true,
+                                            offsetX: 0,
+                                            style: {
+                                                fontSize: '13px',
+                                                fontWeight: 900
+                                            }
+                                        }
+                                    }
+                                },
+                            },
+                            states: {
+                                normal: {
+                                    filter: {
+                                        type: 'none',
+                                        value: 0
+                                    }
+                                },
+                                hover: {
+                                    filter: {
+                                        type: 'none',
+                                        value: 0
+                                    }
+                                },
+                                active: {
+                                    allowMultipleDataPointsSelection: false,
+                                    filter: {
+                                        type: 'none',
+                                        value: 0
+                                    }
+                                }
+                            },
+                            xaxis: {
+                                categories: tahun,
+                                labels: {
+                                    formatter: function(val) {
+                                        return val
+                                    },
+                                    style: {
+                                        colors: 'var(--bs-body-color)'
+                                    }
+                                }
+                            },
+                            yaxis: {
+                                title: {
+                                    text: undefined
+                                },
+                                labels: {
+                                    style: {
+                                        colors: 'var(--bs-body-color)'
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                y: {
+                                    formatter: function(val) {
+                                        return val
+                                    }
+                                }
+                            },
+                            colors: ["#304758"],
+                            fill: {
+                                opacity: 1
+                            },
+                            dataLabels: {
+                                enabled: false,
+                                offsetX: -6,
+                                style: {
+                                    fontSize: '12px',
+                                    colors: ['#fff']
+                                }
+                            },
+                            legend: {
+                                show: false
+                            },
+                        };
+
+                        var chart = new ApexCharts(element, options);
+                        chart.render();
+                    }
+                });
+            }));
         </script>
     @endslot
 </x-admin>

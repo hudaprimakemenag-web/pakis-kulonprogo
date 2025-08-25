@@ -12,7 +12,7 @@
     <link href="{{ asset('/assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('/assets/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('/assets/css/custom.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/plugins/custom/fontawesome/css/all.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('/assets/plugins/custom/fontawesome/css/all.min.css') }}" rel="stylesheet" type="text/css" />
 
     {{ $styles }}
 </head>
@@ -436,7 +436,7 @@
                 <!--begin::Modal body-->
                 <div class="modal-body py-lg-10 px-lg-10">
                     <form class="form fv-plugins-bootstrap fv-plugins-framework mt-5" method="POST" action=""
-                        enctype="multipart/form-data" id="postForm">
+                        enctype="multipart/form-data" id="formLogin">
                         @csrf
                         <div class="fv-row mb-8 fv-plugins-icon-container">
                             <!--begin::Email-->
@@ -592,32 +592,22 @@
             });
         })
 
-        $('#postLogin').on('submit', function(e) {
+        $('#formLogin').on('submit', function(e) {
             e.preventDefault();
             $.ajax({
                 url: "{{ route('homePage.login') }}",
                 type: "post",
-                data: $("#postLogin").serialize(),
-                // beforeSend: function() {
-                //     KTApp.showPageLoading();
-                // },
+                data: $("#formLogin").serialize(),
                 dataType: "json",
                 success: function(res) {
                     if (res.status) {
                         toastr.success(res.message);
                         window.location.href = res.redirect;
                     } else {
-                        let message = "";
-                        $.each(res.message, function(i, val) {
-                            message += val[0] + ", ";
-                        })
+
                         toastr.warning(message);
                     }
                 },
-                // complete: function(data) {
-                //     KTApp.hidePageLoading();
-                //     loadingEl.remove();
-                // }
             });
         })
     </script>

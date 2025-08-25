@@ -5,11 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\report;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class HomePageController extends Controller
 {
     public function index(Request $request)
     {
+        // dd(Hash::make("password123"));
         // You can add logic here to handle the request, such as fetching data
         // from a model or service to pass to the view.
 
@@ -33,21 +35,27 @@ class HomePageController extends Controller
 
     public function login(Request $request)
     {
-        dd($request->all());
         // Logic to handle user login
         // This could involve validating credentials and authenticating the user
 
-        $credentials = $request->only('email', 'password');
+        $credentials = $request->only('nip', 'password');
 
         if (auth()->attempt($credentials)) {
+            return response()->json([
+                'status' => true,
+                'message' => 'Berhasil Login',
+                'redirect' => route('dashboard.index'),
+            ]);
             // Authentication passed, redirect to intended page
-            return redirect()->intended('dashboard');
         }
 
+        return response()->json([
+            'status' => false,
+            'message' => 'Username atau Password salah',
+        ]);;
+
         // Authentication failed, redirect back with an error message
-        return redirect()->back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
-        ]);
+
     }
 
     public function save(Request $request)
@@ -103,5 +111,10 @@ class HomePageController extends Controller
             'status'  => true,
             'message' => 'Data berhasil disimpan.'
         ]);
+    }
+
+    public function logout(Request $request)
+    {
+        return redirect()->route('homePage.index');
     }
 }

@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomePageController::class, 'index'])->name('homePage.index');
 Route::get('/getSekolah', [HomePageController::class, 'getSekolah'])->name('homePage.getSekolah');
 Route::post('/login', [HomePageController::class, 'login'])->name('homePage.login');
+Route::post('/logout', [HomePageController::class, 'logout'])->name('homePage.logout');
 Route::post('/save', [HomePageController::class, 'save'])->name('homePage.save');
 
 Route::resource('dashboard', DashboardController::class);
