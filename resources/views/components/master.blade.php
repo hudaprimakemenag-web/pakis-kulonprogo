@@ -184,8 +184,9 @@
                             <div class="card-body pt-5 border text-hover-scale">
                                 <div class="text-center mb-10 mb-md-0">
                                     <!--begin::Illustration-->
-                                    <img src="/metronic8/demo2/assets/media/illustrations/sigma-1/2.png"
-                                        class="mh-125px mb-9" alt="" />
+                                    <i class="fa-solid fa-person-chalkboard mh-125px mb-9 fs-4x text-success"></i>
+                                    {{-- <img src="/metronic8/demo2/assets/media/illustrations/sigma-1/2.png"
+                                        class="mh-125px mb-9" alt="" /> --}}
                                     <!--end::Illustration-->
 
                                     <!--begin::Heading-->
@@ -226,8 +227,7 @@
                             <div class="card-body pt-5 border text-hover-scale">
                                 <div class="text-center mb-10 mb-md-0">
                                     <!--begin::Illustration-->
-                                    <img src="/metronic8/demo2/assets/media/illustrations/sigma-1/8.png"
-                                        class="mh-125px mb-9" alt="" />
+                                    <i class="fa-solid fa-building-circle-check mh-125px mb-9 fs-4x text-success"></i>
                                     <!--end::Illustration-->
 
                                     <!--begin::Heading-->
@@ -605,7 +605,7 @@
                         window.location.href = res.redirect;
                     } else {
 
-                        toastr.warning(message);
+                        toastr.warning(res.message);
                     }
                 },
             });

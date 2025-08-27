@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\report;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 class HomePageController extends Controller
 {
@@ -41,6 +41,7 @@ class HomePageController extends Controller
         $credentials = $request->only('nip', 'password');
 
         if (auth()->attempt($credentials)) {
+            $request->session()->regenerate();
             return response()->json([
                 'status' => true,
                 'message' => 'Berhasil Login',
@@ -115,6 +116,11 @@ class HomePageController extends Controller
 
     public function logout(Request $request)
     {
+        Auth::logout(); // hapus session login
+
+        $request->session()->invalidate();       // hapus semua session
+        $request->session()->regenerateToken();
+
         return redirect()->route('homePage.index');
     }
 }

@@ -104,9 +104,13 @@
 
                         <!--begin::Menu item-->
                         <div class="menu-item px-5">
-                            <a href="{{ route('homePage.logout') }}" class="menu-link px-5">
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="menu-link px-5 border-0">Logout</button>
+                            </form>
+                            {{-- <a href="{{ route('logout') }}" class="menu-link px-5">
                                 Sign Out
-                            </a>
+                            </a> --}}
                         </div>
                         <!--end::Menu item-->
                     </div>
