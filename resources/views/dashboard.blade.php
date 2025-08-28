@@ -111,6 +111,23 @@
             <div class="card card-flush">
                 <div class="card-header border-0 pt-5">
                     <h3 class="card-title align-items-start flex-column">
+                        <span class="card-label fw-bold fs-3 mb-1">Trend Nilai per Jenjang Pendidikan</span>
+
+                    </h3>
+                </div>
+                <!--begin::Card body-->
+                <div class="card-body">
+                    <div id="wrapper_chart4" class="w-100">
+                        <div id="barchart_statistik4" class=""></div>
+                    </div>
+                </div>
+                <!--end::Card body-->
+            </div>
+        </div>
+        <div class="col-md-12 my-2">
+            <div class="card card-flush">
+                <div class="card-header border-0 pt-5">
+                    <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fw-bold fs-3 mb-1">Distribusi Nilai per Sekolah</span>
 
                     </h3>
@@ -165,6 +182,7 @@
                 getTotal();
                 grafik_1();
                 grafik_2();
+                grafik_3();
             })
 
             function assyncall() {
@@ -473,9 +491,118 @@
                                     colors: ['#fff']
                                 }
                             },
+                            stroke: {
+                                curve: 'smooth'
+                            },
                             legend: {
                                 show: false
                             },
+                        };
+
+                        var chart = new ApexCharts(element, options);
+                        chart.render();
+                    }
+                });
+            }));
+
+            const grafik_3 = (data) => (new Promise((resolve, reject) => {
+                var url_show =
+                    "{{ route('dashboard.show', ':id') }}";
+                url_show = url_show.replace(':id', 1);
+
+                $.ajax({
+                    url: url_show,
+                    type: "GET",
+                    data: {
+                        jenis: 6,
+                        _token: "{{ csrf_token() }}",
+                        tahunAjaran: $("[name=tahunAjaran]").val(),
+                        semester: $("[name=semester]").val(),
+                        sekolah: $("[name=sekolah]").val(),
+                    },
+                    dataType: "JSON",
+                    success: function(res) {
+                        console.log(res);
+                        var tahun = [];
+                        var series = [];
+                        $.each(res.data, function(i, val) {
+                            tahun.push(val.name);
+                        })
+
+                        $('#barchart_statistik4').remove(); // this is my <canvas> element
+                        $('#wrapper_chart4').append(
+                            '<div id="barchart_statistik4" class="w-100" style="height: 500px;"></div>'
+                        );
+
+                        var element = document.getElementById('barchart_statistik4');
+
+                        if (!element) {
+                            return;
+                        }
+
+                        var height = parseInt(KTUtil.css(element, 'height'));
+                        var labelColor = KTUtil.getCssVariableValue('--kt-gray-500');
+                        var borderColor = KTUtil.getCssVariableValue('--kt-gray-200');
+                        var baseColor = KTUtil.getCssVariableValue('--kt-primary');
+                        var baseLightColor = KTUtil.getCssVariableValue('--kt-primary-light');
+                        var secondaryColor = KTUtil.getCssVariableValue('--kt-info');
+
+                        var options = {
+                            series: res.data.data,
+                            chart: {
+                                height: 500,
+                                type: 'line',
+                                dropShadow: {
+                                    enabled: true,
+                                    color: '#000',
+                                    top: 18,
+                                    left: 7,
+                                    blur: 10,
+                                    opacity: 0.5
+                                },
+                                zoom: {
+                                    enabled: false
+                                },
+                                toolbar: {
+                                    show: false
+                                }
+                            },
+                            dataLabels: {
+                                enabled: true,
+                            },
+                            stroke: {
+                                curve: 'smooth'
+                            },
+                            grid: {
+                                borderColor: '#e7e7e7',
+                                row: {
+                                    colors: ['#f3f3f3',
+                                        'transparent'
+                                    ], // takes an array which will be repeated on columns
+                                    opacity: 0.5
+                                },
+                            },
+                            markers: {
+                                size: 1
+                            },
+                            xaxis: {
+                                categories: res.data.tahun,
+                                title: {
+                                    text: 'Tahun Ajaran'
+                                }
+                            },
+                            yaxis: {
+                                title: {
+                                    text: 'Rata-rata Nilai'
+                                },
+                            },
+                            legend: {
+                                position: 'top',
+                                horizontalAlign: 'right',
+                                floating: true,
+                                offsetY: -25,
+                                offsetX: -5
+                            }
                         };
 
                         var chart = new ApexCharts(element, options);

@@ -138,6 +138,58 @@ class DashboardController extends Controller
                 'data' => $data
             ]);;
         }
+
+        if ($request->jenis == 6) {
+            $jenjangOrder = school::groupBy('education_level')->pluck('education_level')->toArray();
+            $tahunList = academic_year::groupBy('name')->pluck('name')->toArray();
+
+            $data = Report::join('academic_year', 'reports.academic_year_id', '=', 'academic_year.id')
+                ->join('school', 'reports.school_id', '=', 'school.id')
+                ->select(
+                    'academic_year.name as tahun_anggaran',
+                    'school.education_level as education_level',
+                    DB::raw('AVG(reports.average_score) as rata_rata_dari_rata_rata')
+                )->when($request->semester != 0, function ($q) use ($request) {
+                    $q->where('reports.semester', $request->semester);
+                })
+                ->when($request->tahunAjaran != 0, function ($q) use ($request) {
+                    $q->where('reports.academic_year_id', $request->tahunAjaran);
+                })
+                ->when($request->sekolah != 0, function ($q) use ($request) {
+                    $q->where('reports.school_id', $request->sekolah);
+                })
+                ->groupBy('academic_year.name', 'school.education_level')
+                ->get();
+
+            $result = [];
+            foreach ($data as $row) {
+                $jenjang = strtolower($row["education_level"]);
+                $tahun   = $row["tahun_anggaran"];
+                $nilai   = (float)$row["rata_rata_dari_rata_rata"];
+
+                if (!isset($result[$jenjang])) {
+                    // inisialisasi data per tahun dengan 0
+                    $result[$jenjang] = [
+                        "name" => $jenjang,
+                        "data" => array_fill(0, count($tahunList), 0)
+                    ];
+                }
+
+                // masukkan nilai ke posisi tahun yang sesuai
+                $index = array_search($tahun, $tahunList);
+                $result[$jenjang]["data"][$index] = $nilai;
+            }
+
+            // ubah jadi array indexed
+            $output = array_values($result);
+
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Data retrieved successfully',
+                'data' => ['data' => $output, 'tahun' => $tahunList]
+            ]);;
+        }
     }
 
     /**

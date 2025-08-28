@@ -26,7 +26,7 @@
         <!--begin::Header Section-->
         <div class="mb-0" id="home">
             <!--begin::Wrapper-->
-            <div class="bgi-no-repeat bgi-size-contain bgi-position-x-center bgi-position-y-bottom landing-dark-bg-green"
+            <div class="bgi-no-repeat bgi-size-cover bgi-position-center landing-dark-bg-green"
                 style="background-image: url('{{ asset('assets/images/bg-batik-pattern.webp') }}');">
                 <!--begin::Header-->
                 <div class="landing-header" data-kt-sticky="true" data-kt-sticky-name="landing-header"
@@ -72,8 +72,9 @@
                                         <!--begin::Menu item-->
                                         <div class="menu-item">
                                             <!--begin::Menu link-->
-                                            <a class="menu-link nav-link active py-3 px-4 px-xxl-6" href="#kt_body"
-                                                data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">
+                                            <a class="menu-link nav-link active py-3 px-4 px-xxl-6"
+                                                href="{{ asset('/assets/images/PanduanAplikasi.pdf') }}"
+                                                target="_blank">
                                                 Panduan Aplikasi </a>
                                             <!--end::Menu link-->
                                         </div>
@@ -104,7 +105,7 @@
                     <!--begin::Heading-->
                     <div class="text-center mb-5 mb-lg-10 py-10 py-lg-20">
                         <!--begin::Title-->
-                        <h2 class="text-white lh-base fw-bold fs-2x fs-lg-3x mb-15">
+                        <h2 class="text-white lh-base fw-boldest fs-2x fs-lg-3x mb-15">
                             Pendataan Nilai PAI <span
                                 style="background: linear-gradient(to right, #12CE5D 0%, #FFD80C 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">
                                 <span id="kt_landing_hero_text">Lebih Cepat & Akurat</span>
@@ -440,7 +441,7 @@
                         @csrf
                         <div class="fv-row mb-8 fv-plugins-icon-container">
                             <!--begin::Email-->
-                            <input type="text" placeholder="NIP" name="nip" autocomplete="off"
+                            <input type="text" placeholder="Username" name="nip" autocomplete="off"
                                 class="form-control bg-transparent">
                             <!--end::Email-->
                             <div
