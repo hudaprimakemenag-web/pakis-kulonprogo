@@ -371,7 +371,7 @@
                                         <span class="required text-gray-800">Nilai Rata-Rata PAI</span>
                                     </label>
                                     <input type="number" class="form-control form-control-lg" name="average_score"
-                                        placeholder="" value="">
+                                        placeholder="" value="" step="any">
                                     <div class="fs-8 text-muted">Rata-rata nilai PAI dari selurruh siswa di sekolah
                                         ini</div>
                                 </div>

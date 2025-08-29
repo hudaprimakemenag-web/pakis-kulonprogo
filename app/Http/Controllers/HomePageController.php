@@ -103,7 +103,7 @@ class HomePageController extends Controller
         // contoh: simpan file dulu
         if ($request->hasFile('link')) {
             $filePath = $request->file('link')->store('uploads/nilai', 'public');
-            $validated['link'] = $filePath;
+            $validated['link'] = asset('storage/' . $filePath);
         }
 
         report::create($validated);
