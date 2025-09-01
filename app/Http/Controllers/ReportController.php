@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\ReportExport;
+use App\Models\academic_year;
 use App\Models\report;
+use App\Models\school;
 use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ReportController extends Controller
 {
@@ -48,6 +52,13 @@ class ReportController extends Controller
                 ->when($search, function ($q) use ($search) {
                     $q->where('teacher_name', 'like', "%{$search}%")
                         ->orWhere('average_score', 'like', "%{$search}%");
+                })->when($request->semester != 0, function ($q) use ($request) {
+                    $q->where('semester', $request->semester);
+                })
+                ->when($request->tahunAjaran != 0, function ($q) use ($request) {
+                    $q->where('academic_year_id', $request->tahunAjaran);
+                })->when($request->sekolah != 0, function ($q) use ($request) {
+                    $q->where('school_id', $request->sekolah);
                 });
 
             $totalRecords    = $query->count();
@@ -63,6 +74,30 @@ class ReportController extends Controller
                 "recordsTotal"    => $totalRecords,
                 "recordsFiltered" => $filteredRecords,
                 "data"            => $data,
+            ]);
+        }
+
+        if ($request->jenis == 2) {
+            return Excel::download(new ReportExport($request->semester, $request->tahunAjaran, $request->sekolah), 'data_rapor.xlsx');
+        }
+
+        if ($request->jenis == 3) {
+            $data = academic_year::all();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Data retrieved successfully',
+                'data' => $data
+            ]);
+        }
+
+        if ($request->jenis == 4) {
+            $data = school::all();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Data retrieved successfully',
+                'data' => $data
             ]);
         }
     }

@@ -522,7 +522,6 @@
                     },
                     dataType: "JSON",
                     success: function(res) {
-                        console.log(res);
                         var tahun = [];
                         var series = [];
                         $.each(res.data, function(i, val) {

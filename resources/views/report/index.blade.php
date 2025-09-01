@@ -10,6 +10,57 @@
         </div>
         <!--begin::Card body-->
         <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group mb-5">
+                        <label for="tahunAjaran" class="form-label">Tahun Ajaran</label>
+                        <select class="form-select form-select-lg rounded-4" data-control="select2"
+                            data-placeholder="Silahkan pilih salah satu" name="tahunAjaran" id="tahunAjaran">
+                            <option value="0">Semua</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group mb-5">
+                        <label for="semester" class="form-label">Semester</label>
+                        <select class="form-select form-select-lg rounded-4" data-control="select2"
+                            data-placeholder="Silahkan pilih salah satu" name="semester" id="semester">
+                            <option value="0">Semua</option>
+                            <option value="1">Ganjil</option>
+                            <option value="2">Genap</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group mb-5">
+                        <label for="sekolah" class="form-label">Sekolah</label>
+                        <select class="form-select form-select-lg rounded-4" data-control="select2"
+                            data-placeholder="Silahkan pilih salah satu" name="sekolah" id="sekolah">
+                            <option value="0">Semua</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-12 d-flex justify-content-center">
+                    <button class="btn btn-primary border border-white border-4 px-13 rounded-pill fw-boldest my-2"
+                        onclick="getDataTable()" id="tampilkanData">
+                        <span class="indicator-label">
+                            Tampilkan
+                        </span>
+                        <span class="indicator-progressd d-none">
+                            Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                        </span>
+                    </button>
+                    <button class="btn btn-success border border-white border-4 px-13 rounded-pill fw-boldest my-2"
+                        onclick="report()" id="tampilkan">
+                        <span class="indicator-label">
+                            Cetak
+                        </span>
+                        <span class="indicator-progressd d-none">
+                            Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                        </span>
+                    </button>
+                </div>
+            </div>
             <table id="kt_datatable" class="table table-row-bordered border rounded fs-6 gy-5">
                 <thead>
                     <tr class="text-center fw-bolder fs-7 text-uppercase gs-0">
@@ -32,6 +83,36 @@
                 var url_show = "{{ route('report.show', ':id') }}";
                 url_show = url_show.replace(":id", 1);
 
+                $.ajax({
+                    url: url_show,
+                    data: {
+                        jenis: 3,
+                    },
+                    type: "GET",
+                    success: function(result) {
+                        let html = `<option value="0">Pilih Semua</option>`;
+                        $.each(result.data, function(i, val) {
+                            html += `<option value="${val.id}">${val.name}</option>`;
+                        })
+                        $("[name=tahunAjaran]").html(html)
+                    }
+                });
+
+                $.ajax({
+                    url: url_show,
+                    data: {
+                        jenis: 4,
+                    },
+                    type: "GET",
+                    success: function(result) {
+                        let html = `<option value="0">Pilih Semua</option>`;
+                        $.each(result.data, function(i, val) {
+                            html += `<option value="${val.id}">${val.name}</option>`;
+                        })
+                        $("[name=sekolah]").html(html)
+                    },
+                });
+
                 var table = $("#kt_datatable").DataTable({
                     processing: true,
                     serverSide: true,
@@ -42,6 +123,9 @@
                         data: function(data) {
                             data._token = "{{ csrf_token() }}";
                             data.jenis = 1;
+                            data.tahunAjaran = $("[name=tahunAjaran]").val();
+                            data.semester = $("[name=semester]").val();
+                            data.sekolah = $("[name=sekolah]").val();
                         },
                     },
                     columns: [{
@@ -116,7 +200,25 @@
                         },
                     ],
                 });
+
+
+
             });
+
+            function getDataTable() {
+                $('#kt_datatable').DataTable().ajax.reload();
+            }
+
+            function report() {
+                var url_show = "{{ route('report.show', ':id') }}";
+                url_show = url_show.replace(":id", 1);
+
+                let tahunAjaran = $("[name=tahunAjaran]").val();
+                let semester = $("[name=semester]").val();
+                let sekolah = $("[name=sekolah]").val();
+                window.open(url_show + "?jenis=2&tahunAjaran=" + tahunAjaran + "&semester=" + semester +
+                    "&sekolah=" + sekolah, '_blank');
+            }
         </script>
     @endslot
 </x-admin>
