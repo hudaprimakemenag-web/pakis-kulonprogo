@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('academic_year', function (Blueprint $table) {
             $table->id();
-            $table->string('year');
+            $table->string('name');
             $table->timestamps();
         });
     }

@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomePageController;
 use App\Http\Controllers\ReportController;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -24,3 +25,12 @@ Route::post('/save', [HomePageController::class, 'save'])->name('homePage.save')
 
 Route::resource('dashboard', DashboardController::class)->middleware('cekLogin');
 Route::resource('report', ReportController::class)->middleware('cekLogin');
+
+Route::get('/db-test', function () {
+    try {
+        DB::connection()->getPdo();
+        return "✅ Database connected: " . DB::connection()->getDatabaseName();
+    } catch (\Exception $e) {
+        return "❌ Tidak bisa konek DB. Error: " . $e->getMessage();
+    }
+});

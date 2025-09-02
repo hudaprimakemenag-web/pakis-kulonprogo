@@ -5,7 +5,6 @@ namespace App\Exports;
 use App\Models\report;
 use Illuminate\Contracts\View\View;
 use Maatwebsite\Excel\Concerns\FromView;
-use Illuminate\Support\Facades\DB;
 
 class ReportExport implements FromView
 {

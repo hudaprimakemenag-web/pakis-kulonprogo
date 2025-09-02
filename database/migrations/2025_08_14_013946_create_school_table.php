@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('school', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('education_level');
             $table->timestamps();
         });
     }

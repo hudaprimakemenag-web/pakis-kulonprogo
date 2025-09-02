@@ -16,7 +16,7 @@ class ReportController extends Controller
      */
     public function index()
     {
-        return view('report.index');
+        return view("report.index");
     }
 
     /**
@@ -41,24 +41,24 @@ class ReportController extends Controller
     public function show(Request $request, string $id)
     {
         if ($request->jenis == 1) {
-            $draw   = $request->get('draw');
-            $start  = $request->get('start');   // offset
-            $length = $request->get('length');  // limit
-            $search = $request->get('search')['value']; // pencarian
+            $draw   = $request->get("draw");
+            $start  = $request->get("start");   // offset
+            $length = $request->get("length");  // limit
+            $search = $request->get("search")["value"]; // pencarian
 
             $query = report::query()
-                ->with(['school']) // contoh relasi jika ada
-                ->with(['academic_year']) // contoh relasi jika ada
+                ->with(["school"]) // contoh relasi jika ada
+                ->with(["academic_year"]) // contoh relasi jika ada
                 ->when($search, function ($q) use ($search) {
-                    $q->where('teacher_name', 'like', "%{$search}%")
-                        ->orWhere('average_score', 'like', "%{$search}%");
+                    $q->where("teacher_name", "like", "%{$search}%")
+                        ->orWhere("average_score", "like", "%{$search}%");
                 })->when($request->semester != 0, function ($q) use ($request) {
-                    $q->where('semester', $request->semester);
+                    $q->where("semester", $request->semester);
                 })
                 ->when($request->tahunAjaran != 0, function ($q) use ($request) {
-                    $q->where('academic_year_id', $request->tahunAjaran);
+                    $q->where("academic_year_id", $request->tahunAjaran);
                 })->when($request->sekolah != 0, function ($q) use ($request) {
-                    $q->where('school_id', $request->sekolah);
+                    $q->where("school_id", $request->sekolah);
                 });
 
             $totalRecords    = $query->count();
@@ -66,7 +66,7 @@ class ReportController extends Controller
 
             $data = $query->offset($start)
                 ->limit($length)
-                ->orderBy('created_at', 'desc')
+                ->orderBy("created_at", "desc")
                 ->get();
 
             return response()->json([
@@ -78,16 +78,16 @@ class ReportController extends Controller
         }
 
         if ($request->jenis == 2) {
-            return Excel::download(new ReportExport($request->semester, $request->tahunAjaran, $request->sekolah), 'data_rapor.xlsx');
+            return Excel::download(new ReportExport($request->semester, $request->tahunAjaran, $request->sekolah), "data_rapor.xlsx");
         }
 
         if ($request->jenis == 3) {
             $data = academic_year::all();
 
             return response()->json([
-                'status' => true,
-                'message' => 'Data retrieved successfully',
-                'data' => $data
+                "status" => true,
+                "message" => "Data retrieved successfully",
+                "data" => $data
             ]);
         }
 
@@ -95,9 +95,9 @@ class ReportController extends Controller
             $data = school::all();
 
             return response()->json([
-                'status' => true,
-                'message' => 'Data retrieved successfully',
-                'data' => $data
+                "status" => true,
+                "message" => "Data retrieved successfully",
+                "data" => $data
             ]);
         }
     }

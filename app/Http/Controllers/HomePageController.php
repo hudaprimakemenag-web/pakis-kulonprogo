@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\report;
+use App\Models\school;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
 class HomePageController extends Controller
@@ -16,21 +16,27 @@ class HomePageController extends Controller
         // from a model or service to pass to the view.
 
         // For now, we will just return a simple view.
-        return view('homePage.index');
+        return view("HomePage.index");
     }
 
     public function getSekolah(Request $request)
     {
-        // Logic to fetch and return sekolah data
-        // This could involve querying a model or an external API
-        $data = DB::table('school')->get();
+        try {
+            // Ambil semua data dari tabel school
+            $data = School::all();
 
-        // For now, we will return a simple JSON response.
-        return response()->json([
-            'message' => 'Sekolah data fetched successfully',
-            'data' => $data, // Assuming $data contains the sekolah data
-            // 'data' => $sekolahData, // Uncomment and replace with actual data
-        ]);
+            return response()->json([
+                "message" => "Sekolah data fetched successfully",
+                "data" => $data
+            ], 200);
+        } catch (\Exception $e) {
+            // Catat error ke storage/logs/laravel.log
+
+            return response()->json([
+                "message" => "Terjadi error saat mengambil data sekolah",
+                "error"   => $e->getMessage() // boleh dihapus kalau mau disembunyikan di production
+            ], 500);
+        }
     }
 
     public function login(Request $request)
@@ -38,21 +44,21 @@ class HomePageController extends Controller
         // Logic to handle user login
         // This could involve validating credentials and authenticating the user
 
-        $credentials = $request->only('nip', 'password');
+        $credentials = $request->only("nip", "password");
 
         if (auth()->attempt($credentials)) {
             $request->session()->regenerate();
             return response()->json([
-                'status' => true,
-                'message' => 'Berhasil Login',
-                'redirect' => route('dashboard.index'),
+                "status" => true,
+                "message" => "Berhasil Login",
+                "redirect" => route("dashboard.index"),
             ]);
             // Authentication passed, redirect to intended page
         }
 
         return response()->json([
-            'status' => false,
-            'message' => 'Username atau Password salah',
+            "status" => false,
+            "message" => "Username atau Password salah",
         ]);;
 
         // Authentication failed, redirect back with an error message
@@ -62,55 +68,55 @@ class HomePageController extends Controller
     public function save(Request $request)
     {
         $validated = $request->validate([
-            'teacher_name'      => 'required|string|max:255',
-            'school_id'         => 'required|exists:school,id', // pastikan sesuai tabel sekolah
-            'average_score'     => 'required|numeric|min:0|max:100',
-            'score_above_count' => 'required|integer|min:0',
-            'link'              => 'required|file|mimes:xls,xlsx|max:5120', // 5MB
+            "teacher_name"      => "required|string|max:255",
+            "school_id"         => "required|exists:school,id", // pastikan sesuai tabel sekolah
+            "average_score"     => "required|numeric|min:0|max:100",
+            "score_above_count" => "required|integer|min:0",
+            "link"              => "required|file|mimes:xls,xlsx|max:5120", // 5MB
         ], [
-            'teacher_name.required'      => 'Nama guru PAI wajib diisi.',
-            'school_id.required'         => 'Sekolah wajib dipilih.',
-            'school_id.exists'           => 'Sekolah tidak ditemukan.',
-            'average_score.required'     => 'Nilai rata-rata wajib diisi.',
-            'average_score.numeric'      => 'Nilai rata-rata harus berupa angka.',
-            'average_score.min'          => 'Nilai rata-rata minimal 0.',
-            'average_score.max'          => 'Nilai rata-rata maksimal 100.',
-            'score_above_count.required' => 'Jumlah siswa wajib diisi.',
-            'score_above_count.integer'  => 'Jumlah siswa harus berupa bilangan bulat.',
-            'score_above_count.min'      => 'Jumlah siswa minimal 0.',
-            'link.required'              => 'File nilai wajib diunggah.',
-            'link.mimes'                 => 'File harus berformat .xls atau .xlsx.',
-            'link.max'                   => 'Ukuran file maksimal 5 MB.',
+            "teacher_name.required"      => "Nama guru PAI wajib diisi.",
+            "school_id.required"         => "Sekolah wajib dipilih.",
+            "school_id.exists"           => "Sekolah tidak ditemukan.",
+            "average_score.required"     => "Nilai rata-rata wajib diisi.",
+            "average_score.numeric"      => "Nilai rata-rata harus berupa angka.",
+            "average_score.min"          => "Nilai rata-rata minimal 0.",
+            "average_score.max"          => "Nilai rata-rata maksimal 100.",
+            "score_above_count.required" => "Jumlah siswa wajib diisi.",
+            "score_above_count.integer"  => "Jumlah siswa harus berupa bilangan bulat.",
+            "score_above_count.min"      => "Jumlah siswa minimal 0.",
+            "link.required"              => "File nilai wajib diunggah.",
+            "link.mimes"                 => "File harus berformat .xls atau .xlsx.",
+            "link.max"                   => "Ukuran file maksimal 5 MB.",
         ]);
         $validated = array_merge(
             $validated,
-            ['academic_year_id' => 1, 'semester' => 1] // contoh nilai default,
+            ["academic_year_id" => 1, "semester" => 1] // contoh nilai default,
         );
 
-        $exists = Report::where('school_id', $validated['school_id'])
-            ->where('academic_year_id', $validated['academic_year_id'])
-            ->where('semester', $validated['semester'])
+        $exists = Report::where("school_id", $validated["school_id"])
+            ->where("academic_year_id", $validated["academic_year_id"])
+            ->where("semester", $validated["semester"])
             ->exists();
 
         if ($exists) {
             return response()->json([
-                'status'  => false,
-                'message' => 'Data untuk sekolah dan periode ini sudah ada.'
+                "status"  => false,
+                "message" => "Data untuk sekolah dan periode ini sudah ada."
             ], 409); // pakai HTTP 409 Conflict
         }
 
         // simpan data jika valid
         // contoh: simpan file dulu
-        if ($request->hasFile('link')) {
-            $filePath = $request->file('link')->store('uploads/nilai', 'public');
-            $validated['link'] = asset('storage/' . $filePath);
+        if ($request->hasFile("link")) {
+            $filePath = $request->file("link")->store("uploads/nilai", "public");
+            $validated["link"] = asset("storage/" . $filePath);
         }
 
         report::create($validated);
 
         return response()->json([
-            'status'  => true,
-            'message' => 'Data berhasil disimpan.'
+            "status"  => true,
+            "message" => "Data berhasil disimpan."
         ]);
     }
 
@@ -121,6 +127,6 @@ class HomePageController extends Controller
         $request->session()->invalidate();       // hapus semua session
         $request->session()->regenerateToken();
 
-        return redirect()->route('homePage.index');
+        return redirect()->route("homePage.index");
     }
 }
