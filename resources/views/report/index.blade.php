@@ -69,6 +69,7 @@
                         <th>Tahun Ajaran</th>
                         <th>Rata-rata</th>
                         <th>Jumlah Siswa Berprestasi</th>
+                        <th>Lampiran</th>
                     </tr>
                 </thead>
                 <tbody class="text-gray-600 fw-bold"></tbody>
@@ -197,6 +198,22 @@
                                     `</div>`;
                                 return html;
                             },
+                        },
+                        {
+                            render: function(data, type, row) {
+                                var html = "";
+
+                                html =
+                                    `<div class="d-flex justify-content-center">
+                             <a href="` + row.link +
+                                    `" class="btn btn-info btn-icon btn-sm mx-1" target="blank" data-bs-toggle="tooltip" data-bs-custom-class="tooltip-dark" data-bs-placement="top" title="Lihat Lampiran""><i class="fa-duotone fa-download"></i></a>`;
+
+                                html += `</div>`
+
+                                return html
+                            },
+                            orderable: true,
+                            searchable: false,
                         },
                     ],
                 });
