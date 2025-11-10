@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\academic_year;
 use App\Models\report;
 use App\Models\school;
 use Illuminate\Http\Request;
@@ -88,9 +89,12 @@ class HomePageController extends Controller
             "link.mimes"                 => "File harus berformat .xls atau .xlsx.",
             "link.max"                   => "Ukuran file maksimal 5 MB.",
         ]);
+
+        $getAcademicYear = academic_year::where("is_active", "true")->first();
+
         $validated = array_merge(
             $validated,
-            ["academic_year_id" => 1, "semester" => 1] // contoh nilai default,
+            ["academic_year_id" => $getAcademicYear->id, "semester" => 1] // contoh nilai default,
         );
 
         $exists = Report::where("school_id", $validated["school_id"])

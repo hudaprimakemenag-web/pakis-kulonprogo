@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('academic_year', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->enum('is_active', ['true', 'false'])->default('false');
             $table->timestamps();
         });
     }

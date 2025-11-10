@@ -11,6 +11,7 @@ class academic_year extends Model
     protected $table = 'academic_year';
     protected $fillable = [
         'name',
+        "is_active"
     ];
 
     public $timestamps = true;

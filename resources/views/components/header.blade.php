@@ -14,8 +14,9 @@
         <!--begin::Header Logo-->
         <div class="header-logo me-5 me-md-10 flex-grow-1 flex-lg-grow-0">
             <a href="/metronic8/demo2/index.html">
-                <img alt="Logo" src="{{ asset('assets/images/group_1.svg') }}" class="logo-default h-60px" />
-                <img alt="Logo" src="{{ asset('assets/images/group_2.svg') }}" class="logo-sticky h-60px" />
+                <img alt="Logo" src="{{ asset('assets/images/pakis.svg') }}" class="logo-default h-60px" />
+                <img alt="Logo" src="{{ asset('assets/images/pakis-hijau.svg') }}"
+                    class="logo-sticky h-60px py-2" />
             </a>
         </div>
         <!--end::Header Logo-->
@@ -41,10 +42,28 @@
                                     class="menu-title">Dashboard</span><span class="menu-arrow d-lg-none"></span></span>
 
                         </a>
+                        <div data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
+                            data-kt-menu-placement="bottom-start"
+                            class="menu-item menu-lg-down-accordion menu-sub-lg-down-indention me-0 me-lg-2">
+                            <!--begin:Menu link--><span class="menu-link py-3"><span
+                                    class="menu-title">Pengaturan</span><span
+                                    class="menu-arrow d-lg-none"></span></span><!--end:Menu link--><!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown px-lg-2 py-lg-4 w-lg-200px"
+                                style=""><!--begin:Menu item-->
+                                <div class="menu-item"><!--begin:Menu link--><a class="menu-link py-3"
+                                        href="{{ route('user.index') }}" data-bs-toggle="tooltip"
+                                        data-bs-trigger="hover" data-bs-dismiss="click" data-bs-placement="right"
+                                        data-bs-original-title="Menu untuk manajemen user" data-kt-initialized="1"><span
+                                            class="menu-icon"><i class="fa-solid fa-user fs-2"><span
+                                                    class="path1"></span><span class="path2"></span></i></span><span
+                                            class="menu-title">User</span></a><!--end:Menu link--></div>
+                                <!--end:Menu item-->
+                            </div><!--end:Menu sub-->
+                        </div>
                         <a href="{{ route('report.index') }}"
                             class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2">
-                            <!--begin:Menu link--><span class="menu-link py-3"><span class="menu-title">Data
-                                    Nilai</span><span class="menu-arrow d-lg-none"></span></span>
+                            <!--begin:Menu link--><span class="menu-link py-3"><span
+                                    class="menu-title">Lembaga</span><span class="menu-arrow d-lg-none"></span></span>
 
                         </a>
                     </div>
