@@ -6,7 +6,7 @@
         <div class="d-flex topbar align-items-center d-lg-none ms-n2 me-3" title="Show aside menu">
             <div class="btn btn-icon btn-active-light-primary btn-custom w-30px h-30px w-md-40px h-md-40px"
                 id="kt_header_menu_mobile_toggle">
-                <i class="ki-duotone ki-abstract-14 fs-1"><span class="path1"></span><span class="path2"></span></i>
+                <i class="fa-solid fa-bars fs-2x"><span class="path1"></span><span class="path2"></span></i>
             </div>
         </div>
         <!--end::Heaeder menu toggle-->
@@ -59,6 +59,25 @@
                                             class="menu-title">User</span></a><!--end:Menu link--></div>
                                 <!--end:Menu item-->
                             </div><!--end:Menu sub-->
+                        </div>
+                        <div data-kt-menu-trigger="{default: 'click', lg: 'hover'}"
+                            data-kt-menu-placement="bottom-start"
+                            class="menu-item menu-lg-down-accordion menu-sub-lg-down-indention me-0 me-lg-2">
+                            <!--begin:Menu link--><span class="menu-link py-3"><span
+                                    class="menu-title">Master</span><span
+                                    class="menu-arrow d-lg-none"></span></span><!--end:Menu link--><!--begin:Menu sub-->
+                            <div class="menu-sub menu-sub-lg-down-accordion menu-sub-lg-dropdown px-lg-2 py-lg-4 w-lg-200px"
+                                style="">
+                                <div class="menu-item"><a class="menu-link py-3"
+                                        href="{{ route('master.index') }}?jenis=tipe" data-bs-toggle="tooltip"
+                                        data-bs-trigger="hover" data-bs-dismiss="click" data-bs-placement="right"
+                                        data-bs-original-title="Menu untuk manajemen master Tipe"
+                                        data-kt-initialized="1"><span class="menu-icon"><i
+                                                class="fa-solid fa-user fs-2"><span class="path1"></span><span
+                                                    class="path2"></span></i></span><span
+                                            class="menu-title">Tipe</span></a></div>
+
+                            </div>
                         </div>
                         <a href="{{ route('report.index') }}"
                             class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2">

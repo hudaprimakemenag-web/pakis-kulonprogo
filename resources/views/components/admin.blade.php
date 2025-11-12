@@ -130,8 +130,8 @@
                         <!--begin::Copyright-->
                         <div class="text-gray-900 order-2 order-md-1">
                             <span class="text-muted fw-semibold me-1">2025&copy;</span>
-                            <a href="https://kulonprogo.kemenag.go.id/" target="_blank"
-                                class="text-white text-hover-primary"> Kemenag Kulon Progo</a>
+                            <a href="https://kulonprogo.kemenag.go.id/" target="_blank" class="text-hover-primary">
+                                Kemenag Kulon Progo</a>
                         </div>
                         <!--end::Copyright-->
 

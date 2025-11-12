@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomePageController;
+use App\Http\Controllers\MasterController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\DB;
@@ -29,6 +30,7 @@ Route::post('/save', [HomePageController::class, 'save'])->name('homePage.save')
 Route::resource('dashboard', DashboardController::class)->middleware('cekLogin');
 Route::resource('report', ReportController::class)->middleware('cekLogin');
 Route::resource('user', UserController::class)->middleware('cekLogin');
+Route::resource('master', MasterController::class)->middleware('cekLogin');
 
 Route::get('/db-test', function () {
     try {
