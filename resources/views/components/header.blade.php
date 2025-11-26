@@ -79,7 +79,13 @@
 
                             </div>
                         </div>
-                        <a href="{{ route('report.index') }}"
+                        <a href="{{ route('agenda.index') }}"
+                            class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2">
+                            <!--begin:Menu link--><span class="menu-link py-3"><span
+                                    class="menu-title">Agenda</span><span class="menu-arrow d-lg-none"></span></span>
+
+                        </a>
+                        <a href="{{ route('institution.index') }}"
                             class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-2">
                             <!--begin:Menu link--><span class="menu-link py-3"><span
                                     class="menu-title">Lembaga</span><span class="menu-arrow d-lg-none"></span></span>
@@ -100,7 +106,8 @@
                 <div class="d-flex align-items-center me-lg-n2 ms-1 ms-lg-3" id="kt_header_user_menu_toggle">
                     <!--begin::Menu wrapper-->
                     <div class="btn btn-icon btn-active-light-primary btn-custom w-30px h-30px w-md-40px h-md-40px"
-                        data-kt-menu-trigger="click" data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end">
+                        data-kt-menu-trigger="click" data-kt-menu-attach="parent"
+                        data-kt-menu-placement="bottom-end">
                         <img class="h-30px w-30px rounded" src="{{ asset('assets/media/avatars/blank.png') }}"
                             alt="" />
                     </div>

@@ -21,7 +21,7 @@
 </head>
 
 <body id="kt_body" class="header-fixed header-tablet-and-mobile-fixed toolbar-enabled"
-    style="background-image: url('{{ asset('assets/media/patterns/header-bg.jpg') }}');background-position: center; background-size: cover;">
+    style="background-image: url('{{ asset('assets/media/patterns/header-bg2.png') }}');background-position: center; background-size: cover;">
     <!--begin::Theme mode setup on page load-->
     <script>
         var defaultThemeMode = "light";
