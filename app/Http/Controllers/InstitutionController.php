@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Institution;
+use App\Models\Master;
 use Illuminate\Http\Request;
 
 class InstitutionController extends Controller
@@ -12,7 +13,8 @@ class InstitutionController extends Controller
      */
     public function index()
     {
-        return view('institution.index');
+        $datas = Master::where('tipe', 'tipe')->get();
+        return view('institution.index', compact('datas'));
     }
 
     /**
@@ -20,7 +22,7 @@ class InstitutionController extends Controller
      */
     public function create()
     {
-        //
+        return view('institution.create');
     }
 
     /**
@@ -47,8 +49,12 @@ class InstitutionController extends Controller
                     $q->where("name", "like", "%{$search}%")
                         ->orWhere("id_emis", "like", "%{$search}%")
                         ->orWhere("nsm", "like", "%{$search}%")
+                        ->orWhere("nsm", "like", "%{$search}%")
                         ->orWhere("address", "like", "%{$search}%");
                 });
+            if ($request->tipe && $request->tipe != 0) {
+                $query->where("tipe_id", $request->tipe);
+            }
 
             $totalRecords    = $query->count();
             $filteredRecords = $query->count();

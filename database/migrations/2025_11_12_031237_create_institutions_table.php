@@ -25,7 +25,8 @@ return new class extends Migration
             $table->string('city_id');
             $table->string('city_name');
             $table->string('district_id');
-            $table->string('postal_code')->nullable();;
+            $table->string('postal_code')->nullable();
+            $table->boolean('status')->default(false);
             $table->timestamps();
         });
     }

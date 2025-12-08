@@ -63,7 +63,6 @@
                             render: function(data, type, row, meta) {
                                 return meta.row + meta.settings._iDisplayStart + 1;
                             },
-                            orderable: false,
                             width: "5%",
                             className: "text-center",
                         },
@@ -87,8 +86,8 @@
 
                                 let html =
                                     `<div class="d-flex flex-column"><div class="text-` + label + `">` +
-                                    row
-                                    .date +
+                                    formatTanggalIndo(row
+                                        .date) +
                                     `</div><div class="text-gray-800 fw-bold text-hover-primary mb-1 fs-6">` +
                                     row.location +
                                     `</div></div>`;
@@ -137,7 +136,7 @@
                                     `" class="btn btn-info btn-icon btn-sm mx-1 rounded-3" data-bs-toggle="tooltip" data-bs-custom-class="tooltip-dark" data-bs-placement="top" title="Edit""><i class="fa-duotone fa-pen-to-square"></i></a>`;
                                 if (row.link) {
                                     html += `<a href="` + row.link +
-                                        `" class="btn btn-primary btn-icon btn-sm mx-1 rounded-3" data-bs-toggle="tooltip" data-bs-custom-class="tooltip-dark" data-bs-placement="top" title="Link""><i class="fa-duotone fa-link"></i></a>`;
+                                        `" class="btn btn-primary btn-icon btn-sm mx-1 rounded-3" data-bs-toggle="tooltip" data-bs-custom-class="tooltip-dark" data-bs-placement="top" title="Link" target="blank""><i class="fa-duotone fa-link"></i></a>`;
                                 }
                                 html += `</div>`
 

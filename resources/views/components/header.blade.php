@@ -13,7 +13,7 @@
 
         <!--begin::Header Logo-->
         <div class="header-logo me-5 me-md-10 flex-grow-1 flex-lg-grow-0">
-            <a href="/metronic8/demo2/index.html">
+            <a href="#">
                 <img alt="Logo" src="{{ asset('assets/images/pakis.svg') }}" class="logo-default h-60px" />
                 <img alt="Logo" src="{{ asset('assets/images/pakis-hijau.svg') }}"
                     class="logo-sticky h-60px py-2" />

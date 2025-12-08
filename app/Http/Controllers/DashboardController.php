@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\academic_year;
+use App\Models\Institution;
 use App\Models\report;
 use App\Models\school;
 use Illuminate\Http\Request;
@@ -190,6 +191,14 @@ class DashboardController extends Controller
                 "data" => ["data" => $output, "tahun" => $tahunList]
             ]);;
         }
+
+        if ($request->jenis == 7) {
+            return response()->json([
+                "status" => true,
+                "message" => "Data retrieved successfully",
+                "data" => $this->getTotalInstitutions()
+            ]);;
+        }
     }
 
     /**
@@ -214,5 +223,17 @@ class DashboardController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    private function getTotalInstitutions()
+    {
+        //menghitung total institusi berdasarkan tipe_id
+
+        $total = Institution::join('masters', 'institutions.tipe_id', '=', 'masters.id')
+            ->select('masters.id', 'masters.nama', DB::raw('COUNT(institutions.id) as total'))
+            ->groupBy('masters.id', 'masters.nama')
+            ->where('institutions.status', 1)
+            ->get();
+        return $total;
     }
 }

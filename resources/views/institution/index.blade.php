@@ -14,7 +14,15 @@
         <div class="card-body">
             <div class="row">
                 <div class="col-lg-4 col-sm-12">
-
+                    <div class="form-group mb-5">
+                        <select class="form-select form-select-lg rounded-4" data-control="select2"
+                            data-placeholder="Silahkan pilih salah satu" name="tipe" id="tipe">
+                            <option value="0">Semua Tipe</option>
+                            @foreach ($datas as $data)
+                                <option value="{{ $data->id }}">{{ $data->nama }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
                 <div class="col-lg-8 col-sm-12">
                     <div class="form-group mb-5">
@@ -55,6 +63,7 @@
                         data: function(data) {
                             data._token = "{{ csrf_token() }}";
                             data.jenis = 1;
+                            data.tipe = $('#tipe').val();
                         },
                     },
                     columns: [{
@@ -76,9 +85,9 @@
                                     `<div class='symbol symbol-circle symbol-50px overflow-hidden me-3'>
                                     <div class="symbol-label">
                                     <img src="` + image +
-                                    `" alt="Emma Smith" class="w-100">
+                                    `" alt="image" class="w-100">
                                 </div></div><div class="d-flex flex-column">
-                        <a href="/metronic8/demo2/apps/user-management/users/view.html" class="text-gray-800 text-hover-primary mb-1">` +
+                        <a href="` + image + `" class="text-gray-800 text-hover-primary mb-1">` +
                                     row.name + `</a>
                         <span>` + row.nsm + `</span>
                     </div>`;
@@ -142,6 +151,10 @@
                 filterSearch.addEventListener('keyup', function(e) {
                     $('#kt_datatable').DataTable().search(e.target.value).draw();
                 });
+            });
+
+            $('#tipe').on('change', function() {
+                $('#kt_datatable').DataTable().ajax.reload();
             });
         </script>
     @endslot

@@ -14,19 +14,18 @@ class GenerateController extends Controller
      */
     public function index()
     {
-        dd(Crypt::encrypt(446307));
         $arrayInstitutions = [];
         //perulangan 8x fetch data dari api emis kemenag
-        for ($i = 1; $i <= 8; $i++) {
+        for ($i = 1; $i <= 16; $i++) {
             $data = Http::withToken($this->getToken())
-                ->get("https://api-emis.kemenag.go.id/v1/institutions/pontren/list?page=" . $i . "&institution_type_id=1");
+                ->get("https://api-emis.kemenag.go.id/v1/institutions/pontren/list?page=" . $i . "&institution_type_id=7");
             $result = json_decode($data->body());
-
+            // dd($result);
             foreach ($result->results as $item) {
                 Institution::updateOrCreate(
                     ['id_emis' => $item->id],
                     [
-                        'tipe_id' => $item->institution_type_id,
+                        'tipe_id' => 'b6ceda53-33c2-48af-8d37-82939e531f06',
                         'nsm' => $item->nsm,
                         'name' => $item->name,
                         'logo' => $item->logo,
@@ -133,7 +132,7 @@ class GenerateController extends Controller
 
     private function getToken()
     {
-        $token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2FwaS1lbWlzLmtlbWVuYWcuZ28uaWQvdjEvYWNjb3VudHMvbG9naW4iLCJpYXQiOjE3NjI5OTYxMTIsImV4cCI6MTc2MzAxMjMxMiwibmJmIjoxNzYyOTk2MTEyLCJqdGkiOiJlbUNnWDJRMDd0UXBCNmRjIiwic3ViIjozMTU3OTYsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJyb2xlX2lkIjoyNywicm9sZV9sZXZlbF9pZCI6NCwicm9sZV9zY29wZV9pZCI6MiwiaWRlbnRpZmlhYmxlX2ZpZWxkIjoiY2l0eV9pZCIsImlkZW50aWZpYWJsZV9pZCI6MzQwMSwicmVhbF9pcCI6IjEyNy4wLjAuMSJ9.pVxfOvmGlWqGxzrP3TA6oMh1DsRfG5Qjozd4jgRyR2k";
+        $token = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2FwaS1lbWlzLmtlbWVuYWcuZ28uaWQvdjEvYWNjb3VudHMvbG9naW4iLCJpYXQiOjE3NjQzMDIwOTUsImV4cCI6MTc2NDMxODI5NSwibmJmIjoxNzY0MzAyMDk1LCJqdGkiOiJNU2RxejFRaWVwZ28yQmlJIiwic3ViIjozMTU3OTYsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjciLCJyb2xlX2lkIjoyNywicm9sZV9sZXZlbF9pZCI6NCwicm9sZV9zY29wZV9pZCI6MiwiaWRlbnRpZmlhYmxlX2ZpZWxkIjoiY2l0eV9pZCIsImlkZW50aWZpYWJsZV9pZCI6MzQwMSwicmVhbF9pcCI6IjEyNy4wLjAuMSJ9.xJZHu5xYi4HPBDpCQERNOvXoIRlFSgxQ6CNG7emkCAY";
         return $token;
     }
 }
